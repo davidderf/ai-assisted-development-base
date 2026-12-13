@@ -80,7 +80,7 @@ Write E2E tests, but do not run them locally - they run in the post-deploy pipel
 - AI-human collaboration - human is responsible for output and should have a good understanding of how the code works and how a feature accomplishes its task.
 - Designs, implementation plans, code changes before commit, and PRs are reviewed and gated by your human partner - human reviews and approves before moving to the next step.
 - Never commit on your own: stage changes by path, present them, and commit only after approval.
-- Work items, bugs, and tech debt are tracked as GitHub Issues (`gh issue create`).
+- Work items, bugs, and tech debt are tracked as GitHub Issues (`gh issue create`). Write task issues (new or changed behavior, spikes, tech debt) with the `writing-task-issues` skill.
 
 ### New Feature Or Project Workflow
 

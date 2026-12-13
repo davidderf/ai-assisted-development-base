@@ -1,6 +1,6 @@
 # AI-Assisted Development Starter Kit
 
-A starter kit for building software with [Claude Code](https://claude.com/claude-code) as a pair programmer, where the human stays in charge. Copy it into a new project to get coding standards, a gated development workflow, and the agent skills that carry that workflow out.
+A starter kit for building software responsively and collaboratively with [Claude Code](https://claude.com/claude-code) as a pair programmer, gated by the human partner. Copy it into a new project to get coding standards, a gated development workflow, and the agent skills that carry that workflow out.
 
 The kit is tuned for a React/TypeScript frontend and a C# .NET backend handling protected health information (PHI). It assumes the human reviewing the work is responsible for it and needs to understand it.
 
@@ -71,3 +71,4 @@ Requirements: git, the [GitHub CLI](https://cli.github.com/) for issues and pull
 This kit is released under the MIT License, © 2026 David Derf. See [LICENSE](LICENSE). That covers everything written for the kit, including the [project skills](#project-skills) and the changes made to the superpowers skills.
 
 The other skills in [.claude/skills/](.claude/skills/) are derived from [superpowers](https://github.com/obra/superpowers), © 2025 Jesse Vincent, used under the MIT License. See [.claude/skills/LICENSE](.claude/skills/LICENSE).
+

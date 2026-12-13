@@ -1,0 +1,28 @@
+{
+  "enabledPlugins": {
+    "superpowers@anthropic-plugin-directory": false
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"$CLAUDE_PROJECT_DIR/.claude/skills/using-superpowers/SKILL.md\""
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "ask": ["Bash(git commit:*)"],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(**/secrets.json)"
+    ]
+  }
+}

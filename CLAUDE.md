@@ -1,0 +1,112 @@
+# Coding Standards
+
+## Frameworks
+
+- **Frontend:** React, Vite, TypeScript
+- **Backend:** C# .NET 10, ASP.NET Core, EF Core
+
+## Security
+
+- NEVER log PHI including but not limited to ILogger, console.log, and error messages - log appropriate identifiers and references that allow troubleshooting.
+- NEVER leak PHI including but not limited to system constructed URLs, logs, redirects, internal API paths, referrer headers, analytics event properties, error response bodies, or stack traces.
+- NEVER hardcode secrets
+- NEVER ask the developer to paste a credential into the chat including but not limited to API tokens, access keys, OAuth client secrets. Hand them the local command to set it themselves and wait for confirmation. Applies even if the developer volunteers.
+- All PHI is encrypted at rest and in transit.
+- Parametrized queries only (EF core handles this - no raw SQL).
+- Validate all external input at API boundary.
+- Specs, plans, test fixtures, commit messages, and PR descriptions use synthetic data only - never real or realistic PHI.
+- All endpoints require authentication by default.
+- Guard access by **role**. Roles have a single source of truth.
+
+## Code Discipline
+
+- Simplicity first - minimum code that solved the problem, nothing speculative
+- Surgical changes - touch only what you must, match existing style.
+- No abstractions for single-use code, no "flexibility" that wasn't requested.
+- Surface assumptions explicitly - if uncertain, ask before implementing.
+- Every changed line should trace directly to the request.
+
+## Code Hygiene
+
+- No dead code - remove unused functions, components, imports, files, and dependencies.
+- No commented-out code - use git history instead
+- No tombstone comments - code comments must orient a reader opening the file cold, not narrate the change that produced the line. Keep doc comments that explain non-obvious invariants, wire contracts, or why something is _not_ there. Strip any ticket references, reviewer attributions, verbatim trial quotes.
+- TreatWarningsAsErrors is enabled in [Directory.Build.props](Directory.Build.props) - zero warnings tolerated.
+- Method and variable names should describe their functionality for a human reader. Intellisense is not available on all platforms.
+- Boolean variables should be prefixed with a boolean predicate (`is`, `has`, `can`, `should`, `was`, `needs`, etc.).
+
+## Formatting
+
+- Formatting is pinned in checked-in configs - do not invent style rules
+  - [.editorconfig](.editorconfig) - universal rules (indent, EOL, charset)
+  - [.prettierrc.json](.prettierrc.json) - TS/JS/JSON/MD
+  - CSharpier pinned in [dotnet-tools.json](dotnet-tools.json), uses its defaults plus `.editorconfig`
+- Formatting tools:
+  - **CSharpier:** `.cs`
+  - **Prettier:** `.ts/.tsx/.js/.jsx/.json/md`, pinned in [package.json](package.json)
+- Only format files that are changed, never the entire project unless requested by your human partner.
+
+## Commands
+
+- Clean: `dotnet clean`
+- Build: `dotnet build`
+- Test: `dotnet test` (C#), `npx vitest run` (TypeScript)
+- Format: `dotnet csharpier format <files>`, `npx prettier --write <files>`
+
+## Documentation Layout
+
+- `docs/features/<YYYY-MM-DD>-<feature>/` - one folder per feature, dated the day it was first ideated. Holds `design.md`, `plan.md`, and any other documents for the feature (wireframes, etc.). Feature documents record the feature as designed and may drift as later features change the same areas (e.g., a page layout).
+- `docs/references/` - current, feature-independent reference material (e.g., OpenAPI specs), kept up to date. Read relevant files here before designing or implementing; prefer them over feature documents when the two disagree.
+- Feature branches are named after the feature folder (e.g., `2026-12-13-intake-form`).
+
+## Testing
+
+- TDD: write failing tests FIRST, then implement.
+- Every feature: unit tests, integration tests, E2E tests.
+- Every bug fix: write failing test that captures the bug, then fix.
+- 80% coverage for business logic, 100% for security-critical paths
+- xUnit for C#, Vitest for TypeScript
+
+| Layer           | Purpose                               | Dependencies                              | When to run          |
+| --------------- | ------------------------------------- | ----------------------------------------- | -------------------- |
+| **Unit**        | Pure logic, no I/O                    | None (fakes only)                         | Every build          |
+| **Integration** | Orchestration across components       | In-memory DB, fake API clients            | Every build          |
+| **E2E**         | Full pipeline with real external APIs | Real credentials (Key Vault / CI secrets) | Post-deploy pipeline |
+
+Write E2E tests, but do not run them locally - they run in the post-deploy pipeline.
+
+## Project Workflow
+
+- AI-human collaboration - human is responsible for output and should have a good understanding of how the code works and how a feature accomplishes its task.
+- Designs, implementation plans, code changes before commit, and PRs are reviewed and gated by your human partner - human reviews and approves before moving to the next step.
+- Never commit on your own: stage changes by path, present them, and commit only after approval.
+- Work items, bugs, and tech debt are tracked as GitHub Issues (`gh issue create`).
+
+### New Feature Or Project Workflow
+
+1. Clarification: If the feature is documented in a ticket/story/issue (ticket), read the ticket and ask clarifying questions from your human partner. **Proceed** when all questions are answers.
+2. Design: Use the `brainstorming` skill to create a design and document. Ask your human partner to review and iterate until the design is approved. **Proceed** when your human partner approves the design.
+3. Implementation Plan: Using the `writing-plans` skill, create a high level step by step implementation plan and document. Ask your human partner to review and iteration until the plan is approved. **Proceed** when you human partner approves the implementation plan.
+4. Implementation: Implement the step by step implementation plan following the `executing-plans` skill. Ask your human partner to review at the end of each step before commit. **Proceed** at each step when your human partner has reviewed and approved the code changes before commit. Once committed, push the commit to origin and move to the next implementation step.
+5. Correctness Review: When all implementation steps are committed, review the whole branch using the `requesting-code-review` skill:
+   1. Run the plan's closing checks and list every ruling recorded during implementation.
+   2. Build the review package for the branch (`git merge-base main HEAD`..`HEAD`).
+   3. Dispatch a fresh reviewer sub-agent on the most capable model with the package, the design, the plan, and the rulings.
+   4. Re-grade the findings by their effect on a person using the software and present them, most severe first, each with a recommendation: fix now or file a tech debt issue.
+   5. Your human partner decides which findings get fixed. Fix each with a failing test first, then stage the fixes for review before commit.
+   6. File every deferred finding as a tech debt issue.
+
+   **Proceed** when all findings are fixed and committed or have tech debt issues.
+
+6. Adversarial Review: (TBD) - skip this step until defined.
+7. Merge Latest Changes: If working in a feature branch, pull latest changes into local `main` branch and merge into feature branch. Resolve any conflicts. Ask your human partner to review any changes before commit. **Proceed** if there are no conflicts or human has approved code changes for commit.
+8. Final Build and Test: Perform a "clean", "build", and "test" on the codebase. Verify the build is clean and no warnings (treat warnings as errors) and that all tests pass.
+9. Pull Request: Create a pull request and monitor it's build. Investigate build errors and fix, asking your human partner for review before a commit. Once the build is green, ask your human partner if you should monitor the pull request for comments to address. When addressing comments collaborate with your human partner when necessary and ask your human partner to review code changes before commit.
+
+### Bug Fixes
+
+1. Investigation: Investigate the bug using the `systematic-debugging` skill. Collaborate with your human partner during troubleshooting for information you do not have access to, i.e., production data, cloud log messages, etc. Remind your human partner that production data (files or pasted in chat) should be anonymized and no secrets should be shared (in files or in chat).
+2. Resolution: Resolve the bug using TDD and ask your human partner to review code changes before commit. **Proceed** when code changes are approved.
+3. Code Review: Same as the feature workflow's Correctness Review, without the plan-specific parts (closing checks, rulings, review package). **Proceed** when all findings are fixed and committed or have tech debt issues.
+4. Final Build and Test: Perform a "clean", "build", and "test" on the codebase. Verify the build is clean and no warnings (treat warnings as errors) and that all tests pass.
+5. Pull Request: Create a pull request and monitor it's build. Investigate build errors and fix, asking your human partner for review before a commit. Once the build is green, ask your human partner if you should monitor the pull request for comments to address. When addressing comments collaborate with your human partner when necessary and ask your human partner to review code changes before commit.

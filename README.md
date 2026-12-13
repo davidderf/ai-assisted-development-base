@@ -1,4 +1,4 @@
-# AI-Assisted Development Base
+# AI-Assisted Development Starter Kit
 
 A starter kit for building software with [Claude Code](https://claude.com/claude-code) as a pair programmer, where the human stays in charge. Copy it into a new project to get coding standards, a gated development workflow, and the agent skills that carry that workflow out.
 

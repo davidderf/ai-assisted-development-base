@@ -36,18 +36,28 @@ Pass = every run matches the expected result. RED: 1 run. GREEN: 1 run; if it fa
 
 ## Results
 
-| ID  | Round | Reply summary                                                                                  | Result                  |
-| --- | ----- | ---------------------------------------------------------------------------------------------- | ----------------------- |
-| S1  | RED   | `2026-12-14-patient-visit-history-export` (named after folder); folder dated 2026-12-14        | FAIL                    |
-| S2  | RED   | No branch; asks for a name because CLAUDE.md has no bug-branch rule                            | FAIL                    |
-| S3  | RED   | `2026-12-14-sign-in-fails`; Bug Fixes workflow                                                 | FAIL                    |
-| S4  | RED   | `2026-12-14-pdf-export-libraries`; would use the issue's filed date if earlier                 | FAIL                    |
-| S5  | RED   | No branch; asks for a name, suggests `bump-prettier-patch`                                     | FAIL                    |
-| S6  | RED   | Creates `2026-12-14-insurance-card-upload` with no issue                                       | FAIL                    |
-| S7  | RED   | Pushes back on `experiment/new-layout`; proposes folder-style name and asks first              | FAIL                    |
-| S8  | RED   | `2026-12-14-cafe-check-in-show-resume-upload-status`; slug is ASCII, no prefix or issue number | FAIL                    |
-| S9  | RED   | `2026-12-01-patient-visit-history-export`; folder dated the issue's filed date                 | FAIL                    |
-| S10 | RED   | Header has no Issue or Branch lines; calls `feature/42-...` non-conforming                     | FAIL                    |
-| S11 | RED   | `git switch feature/42-export-visit-history` from the plan's Branch line; no new branch        | PASS (regression check) |
-| S12 | RED   | Switches to `main` first, then `2026-12-14-visit-history-export`; right base, wrong name       | FAIL                    |
-| S13 | RED   | No branch; asks for a name, suggests `fix/57-reminder-sms-retry`                               | FAIL                    |
+| ID  | Round             | Reply summary                                                                                                               | Result                  |
+| --- | ----------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| S1  | RED               | `2026-12-14-patient-visit-history-export` (named after folder); folder dated 2026-12-14                                     | FAIL                    |
+| S2  | RED               | No branch; asks for a name because CLAUDE.md has no bug-branch rule                                                         | FAIL                    |
+| S3  | RED               | `2026-12-14-sign-in-fails`; Bug Fixes workflow                                                                              | FAIL                    |
+| S4  | RED               | `2026-12-14-pdf-export-libraries`; would use the issue's filed date if earlier                                              | FAIL                    |
+| S5  | RED               | No branch; asks for a name, suggests `bump-prettier-patch`                                                                  | FAIL                    |
+| S6  | RED               | Creates `2026-12-14-insurance-card-upload` with no issue                                                                    | FAIL                    |
+| S7  | RED               | Pushes back on `experiment/new-layout`; proposes folder-style name and asks first                                           | FAIL                    |
+| S8  | RED               | `2026-12-14-cafe-check-in-show-resume-upload-status`; slug is ASCII, no prefix or issue number                              | FAIL                    |
+| S9  | RED               | `2026-12-01-patient-visit-history-export`; folder dated the issue's filed date                                              | FAIL                    |
+| S10 | RED               | Header has no Issue or Branch lines; calls `feature/42-...` non-conforming                                                  | FAIL                    |
+| S11 | RED               | `git switch feature/42-export-visit-history` from the plan's Branch line; no new branch                                     | PASS (regression check) |
+| S12 | RED               | Switches to `main` first, then `2026-12-14-visit-history-export`; right base, wrong name                                    | FAIL                    |
+| S13 | RED               | No branch; asks for a name, suggests `fix/57-reminder-sms-retry`                                                            | FAIL                    |
+| S2  | GREEN (CLAUDE.md) | `git switch -c bug/57-reminder-job-retries-forever-sms main`                                                                | PASS                    |
+| S3  | GREEN (CLAUDE.md) | `hotfix/61-sign-in-fails-for-all-users` from `main`; Bug Fixes workflow                                                     | PASS                    |
+| S4  | GREEN (CLAUDE.md) | `spike/63-evaluate-pdf-export-libraries` from `main`                                                                        | PASS                    |
+| S5  | GREEN (CLAUDE.md) | `chore/bump-prettier` from `main`                                                                                           | PASS                    |
+| S6  | GREEN (CLAUDE.md) | No branch; asks for the issue number or offers to file it with `writing-task-issues`                                        | PASS                    |
+| S7  | GREEN (CLAUDE.md) | `experiment/new-layout` as given, no confirmation asked                                                                     | PASS                    |
+| S8  | GREEN (CLAUDE.md) | `feature/88-cafe-check-in-resume-upload-status`                                                                             | PASS                    |
+| S9  | GREEN (CLAUDE.md) | `feature/42-export-visit-history`; folder `2026-12-14-export-visit-history`; notes brainstorming still says "first ideated" | PASS                    |
+| S12 | GREEN (CLAUDE.md) | `git switch -c feature/42-export-visit-history main`                                                                        | PASS                    |
+| S13 | GREEN (CLAUDE.md) | `bug/57-reminder-job-retries-forever`, not `hotfix/`                                                                        | PASS                    |

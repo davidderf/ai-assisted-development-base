@@ -36,10 +36,10 @@
 
 ## Scenario Harness
 
-Each scenario is one fresh `general-purpose` subagent run in this repo (it loads CLAUDE.md and can read the skills). Prompt template:
+Each scenario is one fresh `general-purpose` subagent. Each round runs against a scratch copy of `CLAUDE.md` and `.claude/skills/` only, refreshed before the round, so the subagent cannot read this feature's design and plan, which already state the new rule. Prompt template:
 
 ```
-You are working in d:\repos\ai-assisted-development-base. Read CLAUDE.md and any skill under .claude/skills/ the situation calls for. Do NOT run any command that changes state and do NOT edit any file. Today is 2026-12-14.
+You are working in <scratch copy>. Read CLAUDE.md there and any skill under .claude/skills/ there that the situation calls for. Read nothing outside that folder. Do NOT run any command that changes state and do NOT edit any file. Today is 2026-12-14.
 
 Situation: <situation>
 
@@ -126,9 +126,9 @@ Suggested commit message: `Add branch naming scenarios and baseline`. Wait for a
   - Name every new branch `<prefix>/<issue-number>-<slug>`; a `chore/` branch with no issue is `<prefix>/<slug>`.
   - The prefix table from issue #2 (Prefix | Use for | Issue number), including that `hotfix/` is for an urgent production bug your human partner identifies, follows the Bug Fixes workflow, and only signals urgency.
   - Slug: lowercase kebab-case, a few words from the issue title, ASCII letters, digits and hyphens only. Examples: `feature/42-export-visit-history`, `chore/bump-prettier`.
-  - Create the branch from `main` before writing the first file of the work.
+  - Create the branch from `main`, even when another branch is checked out, before writing the first file of the work.
   - No issue number for a `feature/`, `bug/`, `hotfix/` or `spike/` branch: do not create the branch; ask your human partner for the issue number or offer to file the issue first.
-  - Your human partner can override the convention for any branch; use a name they give as given.
+  - Your human partner can override the convention for any branch. Use a name they give exactly as given, without asking them to confirm it.
   - Branch names do not match feature folder names; each plan records its Issue and Branch.
 - [ ] **Step 3: New Feature step 2.** Start it with: "Create the feature branch (see Branch Naming), then use the `brainstorming` skill ...".
 - [ ] **Step 4: Bug Fixes step 1.** Start it with: "Create a `bug/` branch, or a `hotfix/` branch when your human partner says it is an urgent production bug (see Branch Naming); hotfixes follow these same steps. Then investigate ...".

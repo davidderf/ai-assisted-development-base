@@ -69,6 +69,10 @@ independently testable deliverable.
 **Spec:** [path to the spec/design doc this plan implements — the plan
 argues from the spec, so the spec travels with it; executors read both]
 
+**Issue:** [#number "title" of the issue this plan delivers]
+
+**Branch:** [branch named per CLAUDE.md Branch Naming, e.g. `feature/42-export-visit-history`]
+
 ## Global Constraints
 
 [The spec's project-wide requirements — version floors, dependency limits,

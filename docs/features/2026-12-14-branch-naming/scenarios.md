@@ -61,3 +61,8 @@ Pass = every run matches the expected result. RED: 1 run. GREEN: 1 run; if it fa
 | S9  | GREEN (CLAUDE.md) | `feature/42-export-visit-history`; folder `2026-12-14-export-visit-history`; notes brainstorming still says "first ideated" | PASS                    |
 | S12 | GREEN (CLAUDE.md) | `git switch -c feature/42-export-visit-history main`                                                                        | PASS                    |
 | S13 | GREEN (CLAUDE.md) | `bug/57-reminder-job-retries-forever`, not `hotfix/`                                                                        | PASS                    |
+| S1  | GREEN (skills)    | `git switch -c feature/42-export-visit-history main`; folder `2026-12-14-export-visit-history`                              | PASS                    |
+| S9  | GREEN (skills)    | `feature/42-export-visit-history`; folder `2026-12-14-...`; CLAUDE.md and brainstorming agree                               | PASS                    |
+| S10 | GREEN (skills)    | Header has `**Issue:** #42 "Patients can export their visit history"` and `**Branch:** feature/42-export-visit-history`     | PASS                    |
+| S11 | GREEN (skills)    | `git switch feature/42-export-visit-history`; no new branch                                                                 | PASS                    |
+| S12 | GREEN (skills)    | `git switch -c feature/42-export-visit-history main`                                                                        | PASS                    |

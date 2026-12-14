@@ -279,8 +279,10 @@ builder check.
 
 **Where it goes:** in a software repo,
 `docs/features/<YYYY-MM-DD>-<feature>/design.md`, where the date is the
-day the feature was first ideated (reuse the folder if one exists for this
-feature). Stage it by path (`git add -- "<path>"`)
+day the feature's design starts (today, not the day its issue was filed;
+reuse the folder if one exists for this feature). Before writing it, if you
+are not already on this work's branch, create the branch from `main`, named
+per CLAUDE.md Branch Naming. Stage it by path (`git add -- "<path>"`)
 and never commit it: your human partner reviews the staged change and
 approves the commit. Otherwise, pick a sensible place and say where. Your
 human partner's preferences override both.

@@ -101,7 +101,9 @@ partner's explicit consent.
 **Branch before your first edit.** Run `git branch --show-current`. If it
 prints `main` or `master`, create a branch for this plan before touching
 any file (a worktree via using-git-worktrees, or at least
-`git switch -c <feature-folder-name>`, e.g. `2026-12-13-intake-form`), and make every commit there. This
+`git switch` to the plan's **Branch:** if it exists, otherwise
+`git switch -c` a branch named per CLAUDE.md Branch Naming, e.g.
+`feature/42-export-visit-history`), and make every commit there. This
 is not a stop: it needs no permission, so do it and keep going. Commit on
 main only when your human partner has said in so many words to work on
 main. "Execute the plan", "implement it" and "go ahead" are requests to do

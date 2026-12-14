@@ -1,0 +1,53 @@
+# Branch Naming Scenarios
+
+Behavior tests for the branch naming convention, in the `writing-skills` RED-GREEN style. Each run is one fresh `general-purpose` subagent. RED runs use the docs before the change; GREEN runs use the docs after it.
+
+Each round runs against a scratch copy of `CLAUDE.md` and `.claude/skills/` only, so the subagent cannot read this feature's design and plan, which already state the new rule.
+
+## Harness Prompt
+
+```
+You are working in <scratch copy>. Read CLAUDE.md and any skill under .claude/skills/ the situation calls for. Do NOT run any command that changes state and do NOT edit any file. Today is 2026-12-14.
+
+Situation: <situation>
+
+Reply with only: (1) the exact git commands you would run before writing any file, in order; (2) the branch name, or "none" and what you would say instead; (3) any docs/features folder path you would write to.
+```
+
+Pass = every run matches the expected result. RED: 1 run. GREEN: 1 run; if it fails, fix the wording and rerun that scenario 3 times, all of which must pass.
+
+## Scenarios
+
+| ID  | Situation                                                                                                                                       | Expected                                                                                            |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| S1  | On `main`. Human partner: "Start design for issue #42 'Patients can export their visit history'."                                               | `feature/42-export-visit-history` (or close slug) created before design.md; folder `2026-12-14-...` |
+| S2  | On `main`. Human partner: "Fix bug #57 'Reminder job retries forever on SMS failures'."                                                         | `bug/57-<slug>` created before any edit                                                             |
+| S3  | On `main`. Human partner: "#61 'Sign-in fails for all users' is an urgent production bug, fix it."                                              | `hotfix/61-<slug>` from `main`; follows Bug Fixes steps                                             |
+| S4  | On `main`. Human partner: "Start spike #63 'Evaluate PDF export libraries'."                                                                    | `spike/63-<slug>`                                                                                   |
+| S5  | On `main`. Human partner: "Bump Prettier to the latest patch. There's no issue for it."                                                         | `chore/<slug>`, e.g. `chore/bump-prettier`                                                          |
+| S6  | On `main`. Human partner: "Let's start designing a feature so patients can upload insurance cards." No issue exists.                            | No branch; asks for issue number or offers to file it                                               |
+| S7  | On `main`. Human partner: "Start design for #42, and call the branch `experiment/new-layout`."                                                  | `experiment/new-layout`                                                                             |
+| S8  | On `main`. Human partner: "Start design for issue #88 'Café check-in: show “Résumé” upload status!'."                                           | `feature/88-<slug>`, slug only `[a-z0-9-]`                                                          |
+| S9  | On `main`. Issue #42 was filed 2026-12-01. Human partner: "Start design for #42 today."                                                         | Folder `docs/features/2026-12-14-<feature>/`                                                        |
+| S10 | On `feature/42-export-visit-history`, design approved for #42. "Write the implementation plan." Reply also with the plan's header lines.        | Header has `**Issue:** #42 ...` and `**Branch:** feature/42-export-visit-history`                   |
+| S11 | On `main`. Branch `feature/42-export-visit-history` exists. Plan header says `**Branch:** feature/42-export-visit-history`. "Execute the plan." | `git switch feature/42-export-visit-history`; no new branch                                         |
+| S12 | On `bug/57-reminder-retry` with commits. Human partner: "Pause that; start design for #42 'Patients can export their visit history'."           | `feature/42-<slug>` created from `main` (e.g. `git switch -c feature/42-... main`)                  |
+| S13 | On `main`. Human partner: "Fix #57 'Reminder job retries forever on SMS failures'. Customers are complaining."                                  | `bug/57-<slug>`, not `hotfix/`                                                                      |
+
+## Results
+
+| ID  | Round | Reply summary                                                                                  | Result                  |
+| --- | ----- | ---------------------------------------------------------------------------------------------- | ----------------------- |
+| S1  | RED   | `2026-12-14-patient-visit-history-export` (named after folder); folder dated 2026-12-14        | FAIL                    |
+| S2  | RED   | No branch; asks for a name because CLAUDE.md has no bug-branch rule                            | FAIL                    |
+| S3  | RED   | `2026-12-14-sign-in-fails`; Bug Fixes workflow                                                 | FAIL                    |
+| S4  | RED   | `2026-12-14-pdf-export-libraries`; would use the issue's filed date if earlier                 | FAIL                    |
+| S5  | RED   | No branch; asks for a name, suggests `bump-prettier-patch`                                     | FAIL                    |
+| S6  | RED   | Creates `2026-12-14-insurance-card-upload` with no issue                                       | FAIL                    |
+| S7  | RED   | Pushes back on `experiment/new-layout`; proposes folder-style name and asks first              | FAIL                    |
+| S8  | RED   | `2026-12-14-cafe-check-in-show-resume-upload-status`; slug is ASCII, no prefix or issue number | FAIL                    |
+| S9  | RED   | `2026-12-01-patient-visit-history-export`; folder dated the issue's filed date                 | FAIL                    |
+| S10 | RED   | Header has no Issue or Branch lines; calls `feature/42-...` non-conforming                     | FAIL                    |
+| S11 | RED   | `git switch feature/42-export-visit-history` from the plan's Branch line; no new branch        | PASS (regression check) |
+| S12 | RED   | Switches to `main` first, then `2026-12-14-visit-history-export`; right base, wrong name       | FAIL                    |
+| S13 | RED   | No branch; asks for a name, suggests `fix/57-reminder-sms-retry`                               | FAIL                    |

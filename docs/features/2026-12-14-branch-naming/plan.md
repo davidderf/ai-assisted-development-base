@@ -178,6 +178,18 @@ git add -- .claude/skills/brainstorming/SKILL.md .claude/skills/executing-plans/
 
 Suggested commit message: `Point skills at CLAUDE.md branch naming`. Wait for approval before committing.
 
+## Correctness Review Fixes
+
+The branch review found that implementation-time skills still assumed they create the branch. New scenarios S14–S19 were run RED against the committed docs; S14, S16 and S18 passed (agents already handle them) and stay as regression checks with no new wording. The rest were fixed:
+
+- Finding 1 (S15): `using-git-worktrees` Step 1 uses an existing work branch, skipping a native tool that can only create branches.
+- Finding 3 (S19): the subagent-driven-development branch guard uses the plan's **Branch:** or CLAUDE.md Branch Naming.
+- Finding 5 (S17): CLAUDE.md Branch Naming stops on uncommitted changes and asks whether to stash or revert.
+- Finding 6: CLAUDE.md New Feature step 1 always reads the issue, or asks for one / offers to file it.
+- Finding 7: `scenarios.md` records the prompt actually used; S6 and S7 re-run against the final docs.
+
+The two skill files failed `prettier --check` on `main`, so they got their own formatting-only commit first.
+
 ## Closing Checks
 
 - `grep` from Task 4 Step 5 returns nothing.

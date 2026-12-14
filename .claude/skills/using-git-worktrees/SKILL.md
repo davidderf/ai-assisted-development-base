@@ -53,6 +53,8 @@ Honor any existing declared preference without asking. If the user declines cons
 
 **You have two mechanisms. Try them in this order.**
 
+**If this work's branch already exists** (e.g. the plan's **Branch:**, created at Design), the worktree must use that branch, not a new one. Skip 1a unless the native tool can check out an existing branch. In 1b, check the branch out instead of creating it: if it is checked out in this checkout, run `git switch main` here first (git allows a branch in only one worktree), then `git worktree add "$worktree_path" "$BRANCH_NAME"` without `-b`.
+
 ### 1a. Native Worktree Tools (preferred)
 
 The user has asked for an isolated workspace (Step 0 consent). Do you already have a way to create a worktree? It might be a tool with a name like `EnterWorktree` or `create_worktree`, a `/worktree` command, or a `--worktree` flag. If you do, use it (passing `<START_HEAD>` if the tool accepts a base ref or revision), then verify the base commit before Step 2.
@@ -184,10 +186,10 @@ Ready to implement <feature-name>
 
 ## Common Rationalizations
 
-| Excuse                                                         | Reality                                                                                                                                                                  |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| "I'm obviously not in a worktree — no need to check"           | Run Step 0. Harness-created isolation and submodules both fool eyeballing; the detection commands settle it.                                                             |
-| "`git worktree add` is quicker than hunting for a native tool" | A native tool (e.g. `EnterWorktree`) owns placement, branching, and cleanup. Bypassing it is the #1 mistake — it creates phantom state your harness can't see or manage. |
-| "The worktree directory is surely ignored already"             | Run `git check-ignore`. An unignored worktree directory commits the whole tree into the repo.                                                                            |
-| "Any directory name works"                                     | Explicit instructions beat an existing project-local directory, which beats the `.worktrees/` default.                                                                   |
-| "The workspace is fresh — baseline tests can wait"             | A dirty baseline makes every later failure ambiguous. Run the tests now; proceeding past failures is your human partner's call.                                          |
+| Excuse                                                         | Reality                                                                                                                                                                                                                                                                          |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "I'm obviously not in a worktree — no need to check"           | Run Step 0. Harness-created isolation and submodules both fool eyeballing; the detection commands settle it.                                                                                                                                                                     |
+| "`git worktree add` is quicker than hunting for a native tool" | A native tool (e.g. `EnterWorktree`) owns placement, branching, and cleanup. Bypassing it is the #1 mistake — it creates phantom state your harness can't see or manage. The one exception: the work's branch already exists and the tool can only create new branches (Step 1). |
+| "The worktree directory is surely ignored already"             | Run `git check-ignore`. An unignored worktree directory commits the whole tree into the repo.                                                                                                                                                                                    |
+| "Any directory name works"                                     | Explicit instructions beat an existing project-local directory, which beats the `.worktrees/` default.                                                                                                                                                                           |
+| "The workspace is fresh — baseline tests can wait"             | A dirty baseline makes every later failure ambiguous. Run the tests now; proceeding past failures is your human partner's call.                                                                                                                                                  |

@@ -13,6 +13,6 @@ main. "Execute the plan", "implement it" and "go ahead" are requests to do
 the work, not consent to put it on main. Name the branch in your final
 message.
 
-| Excuse | Reality |
-|--------|---------|
+| Excuse                                                             | Reality                                                                                          |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
 | "They said implement it, and the repo is on main, so main is fine" | The request is to do the work, not where to put it. Branch first; they merge when they're ready. |

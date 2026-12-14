@@ -71,4 +71,3 @@ Requirements: git, the [GitHub CLI](https://cli.github.com/) for issues and pull
 This kit is released under the MIT License, © 2026 David Derf. See [LICENSE](LICENSE). That covers everything written for the kit, including the [project skills](#project-skills) and the changes made to the superpowers skills.
 
 The other skills in [.claude/skills/](.claude/skills/) are derived from [superpowers](https://github.com/obra/superpowers), © 2025 Jesse Vincent, used under the MIT License. See [.claude/skills/LICENSE](.claude/skills/LICENSE).
-

@@ -55,9 +55,27 @@
 
 ## Documentation Layout
 
-- `docs/features/<YYYY-MM-DD>-<feature>/` - one folder per feature, dated the day it was first ideated. Holds `design.md`, `plan.md`, and any other documents for the feature (wireframes, etc.). Feature documents record the feature as designed and may drift as later features change the same areas (e.g., a page layout).
+- `docs/features/<YYYY-MM-DD>-<feature>/` - one folder per feature, dated the day the feature's design starts (not the day its issue was filed). Holds `design.md`, `plan.md`, and any other documents for the feature (wireframes, etc.). Feature documents record the feature as designed and may drift as later features change the same areas (e.g., a page layout).
 - `docs/references/` - current, feature-independent reference material (e.g., OpenAPI specs), kept up to date. Read relevant files here before designing or implementing; prefer them over feature documents when the two disagree.
-- Feature branches are named after the feature folder (e.g., `2026-12-13-intake-form`).
+
+## Branch Naming
+
+- Name every new branch `<prefix>/<issue-number>-<slug>`. A `chore/` branch with no issue is `<prefix>/<slug>`.
+
+| Prefix     | Use for                                                                                                                                                | Issue number |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
+| `feature/` | New behavior or a change to existing behavior (New Feature workflow)                                                                                   | Required     |
+| `bug/`     | A bug fix (Bug Fixes workflow)                                                                                                                         | Required     |
+| `hotfix/`  | A bug your human partner says is an urgent production bug. Same Bug Fixes workflow, base branch and review as `bug/`; the prefix only signals urgency. | Required     |
+| `spike/`   | Timeboxed research (issues labeled `spike`)                                                                                                            | Required     |
+| `chore/`   | Everything that doesn't fit another prefix: tooling, dependencies, config, docs, refactoring, tech debt cleanup                                        | Optional     |
+
+- Slug: lowercase kebab-case, a few words from the issue title, ASCII letters, digits and hyphens only (e.g., `feature/42-export-visit-history`, `chore/bump-prettier`).
+- Create the branch from `main`, even when another branch is checked out, before writing the first file of the work.
+- If the working tree has uncommitted changes, stop before switching branches and ask your human partner whether to stash or revert them.
+- No issue number for a `feature/`, `bug/`, `hotfix/` or `spike/` branch: do not create the branch. Ask your human partner for the issue number or offer to file the issue first.
+- Your human partner can override the convention for any branch. Use a name they give exactly as given, without asking them to confirm it.
+- Branch names do not match feature folder names; each plan records its Issue and Branch.
 
 ## Testing
 
@@ -84,8 +102,8 @@ Write E2E tests, but do not run them locally - they run in the post-deploy pipel
 
 ### New Feature Or Project Workflow
 
-1. Clarification: If the feature is documented in a ticket/story/issue (ticket), read the ticket and ask clarifying questions from your human partner. **Proceed** when all questions are answers.
-2. Design: Use the `brainstorming` skill to create a design and document. Ask your human partner to review and iterate until the design is approved. **Proceed** when your human partner approves the design.
+1. Clarification: Read the feature's ticket/story/issue (ticket) and ask clarifying questions from your human partner. If there is no ticket, ask your human partner for the issue number or offer to file the issue with the `writing-task-issues` skill (see Branch Naming). **Proceed** when all questions are answers.
+2. Design: Create the feature branch (see Branch Naming), then use the `brainstorming` skill to create a design and document. Ask your human partner to review and iterate until the design is approved. **Proceed** when your human partner approves the design.
 3. Implementation Plan: Using the `writing-plans` skill, create a high level step by step implementation plan and document. Ask your human partner to review and iteration until the plan is approved. **Proceed** when you human partner approves the implementation plan.
 4. Implementation: Implement the step by step implementation plan following the `executing-plans` skill. Ask your human partner to review at the end of each step before commit. **Proceed** at each step when your human partner has reviewed and approved the code changes before commit. Once committed, push the commit to origin and move to the next implementation step.
 5. Correctness Review: When all implementation steps are committed, review the whole branch using the `requesting-code-review` skill:
@@ -105,7 +123,7 @@ Write E2E tests, but do not run them locally - they run in the post-deploy pipel
 
 ### Bug Fixes
 
-1. Investigation: Investigate the bug using the `systematic-debugging` skill. Collaborate with your human partner during troubleshooting for information you do not have access to, i.e., production data, cloud log messages, etc. Remind your human partner that production data (files or pasted in chat) should be anonymized and no secrets should be shared (in files or in chat).
+1. Investigation: Create a `bug/` branch, or a `hotfix/` branch when your human partner says it is an urgent production bug (see Branch Naming); hotfixes follow these same steps. Then investigate the bug using the `systematic-debugging` skill. Collaborate with your human partner during troubleshooting for information you do not have access to, i.e., production data, cloud log messages, etc. Remind your human partner that production data (files or pasted in chat) should be anonymized and no secrets should be shared (in files or in chat).
 2. Resolution: Resolve the bug using TDD and ask your human partner to review code changes before commit. **Proceed** when code changes are approved.
 3. Code Review: Same as the feature workflow's Correctness Review, without the plan-specific parts (closing checks, rulings, review package). **Proceed** when all findings are fixed and committed or have tech debt issues.
 4. Final Build and Test: Perform a "clean", "build", and "test" on the codebase. Verify the build is clean and no warnings (treat warnings as errors) and that all tests pass.

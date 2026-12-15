@@ -14,6 +14,7 @@ Write implementation plans for an engineer who has not seen this codebase or thi
 **Context:** If working in an isolated worktree, it should have been created via the `using-git-worktrees` skill at execution time.
 
 **Save plans to:** `docs/features/<YYYY-MM-DD>-<feature>/plan.md` (same folder as the design doc)
+
 - (User preferences for plan location override this default)
 
 ## Scope Check
@@ -43,6 +44,7 @@ independently testable deliverable.
 ## Step Granularity
 
 **Each step is one action with a checkable result:**
+
 - "Write the failing test" - step
 - "Run it to make sure it fails" - step
 - "Implement the minimal code to make the test pass" - step
@@ -66,6 +68,10 @@ independently testable deliverable.
 
 **Spec:** [path to the spec/design doc this plan implements — the plan
 argues from the spec, so the spec travels with it; executors read both]
+
+**Issue:** [#number "title" of the issue this plan delivers]
+
+**Branch:** [branch named per CLAUDE.md Branch Naming, e.g. `feature/42-export-visit-history`]
 
 ## Global Constraints
 
@@ -95,11 +101,13 @@ owns the code, in that task's own step style.]
 ### Task N: [Component Name]
 
 **Files:**
+
 - Create: `exact/path/to/file.py`
 - Modify: `exact/path/to/existing.py`
 - Test: `tests/exact/path/to/test.py`
 
 **Interfaces:**
+
 - Consumes: [what this task uses from earlier tasks — exact signatures]
 - Produces: [what later tasks rely on — exact function names, parameter
   and return types. A task's implementer sees only their own task; this
@@ -134,6 +142,7 @@ Expected: PASS
 ```bash
 git add -- tests/path/test.py src/path/file.py
 ```
+
 Suggested commit message: `add specific feature`. Wait for approval before committing.
 ````
 
@@ -184,4 +193,5 @@ human partner to read:
 **"Plan complete and saved to `docs/features/<folder>/plan.md`. Please review the plan. Does it capture what you want?"**
 
 Iterate until they approve it. Then:
+
 - **REQUIRED SUB-SKILL:** Use executing-plans

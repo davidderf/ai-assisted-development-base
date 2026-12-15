@@ -49,7 +49,7 @@ Changes from upstream:
 - **Ask, don't rule.** When the spec and plan don't settle a question, the agent asks instead of deciding and recording its decision.
 - **One review, run by the workflow.** `executing-plans` no longer runs its own end-of-branch review. The workflow's correctness review step does it through `requesting-code-review`, which now has the human pick fix-or-defer and files deferred findings as GitHub issues.
 - **Inline execution only.** `writing-plans` hands off straight to `executing-plans`. `subagent-driven-development` stays because `executing-plans` uses its scripts.
-- **Project conventions.** Documents go in `docs/features/<YYYY-MM-DD>-<feature>/`, and branches are named after the feature folder.
+- **Project conventions.** Documents go in `docs/features/<YYYY-MM-DD>-<feature>/`, dated the day design starts, and branches are named by work type and issue number (see Branch Naming in CLAUDE.md).
 - **Removed `diagnosing-superpowers`**, which bundles session transcripts into bug reports for upstream. That is a risk in a project that handles PHI.
 - Skill cross-references renamed from `superpowers:<name>` to the local names.
 
@@ -71,4 +71,3 @@ Requirements: git, the [GitHub CLI](https://cli.github.com/) for issues and pull
 This kit is released under the MIT License, © 2026 David Derf. See [LICENSE](LICENSE). That covers everything written for the kit, including the [project skills](#project-skills) and the changes made to the superpowers skills.
 
 The other skills in [.claude/skills/](.claude/skills/) are derived from [superpowers](https://github.com/obra/superpowers), © 2025 Jesse Vincent, used under the MIT License. See [.claude/skills/LICENSE](.claude/skills/LICENSE).
-

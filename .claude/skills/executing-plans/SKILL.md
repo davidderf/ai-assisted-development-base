@@ -101,7 +101,9 @@ partner's explicit consent.
 **Branch before your first edit.** Run `git branch --show-current`. If it
 prints `main` or `master`, create a branch for this plan before touching
 any file (a worktree via using-git-worktrees, or at least
-`git switch -c <feature-folder-name>`, e.g. `2026-12-13-intake-form`), and make every commit there. This
+`git switch` to the plan's **Branch:** if it exists, otherwise
+`git switch -c` a branch named per CLAUDE.md Branch Naming, e.g.
+`feature/42-export-visit-history`), and make every commit there. This
 is not a stop: it needs no permission, so do it and keep going. Commit on
 main only when your human partner has said in so many words to work on
 main. "Execute the plan", "implement it" and "go ahead" are requests to do
@@ -252,13 +254,13 @@ Correctness Review step in CLAUDE.md, which uses requesting-code-review.
 
 ## Common Rationalizations
 
-| Excuse | Reality |
-|--------|---------|
-| "They said implement it, and the repo is on main, so main is fine" | The request is to do the work, not where to put it. Branch first; they merge when they're ready. |
-| "I remember what Task N says" | You remember a summary. The brief has the exact values. Read it. |
-| "The plan's code is right, skip watching the test fail" | A test you never saw fail proves nothing. It is one step. Run it. |
-| "I'll run the full suite at the end instead of per step" | Per-step runs are how you learn which step broke it. The end-of-task run is the contract, not a substitute. |
-| "The plan is wrong here, I'll just do the right thing" | Ask, then ledger the ruling. Unledgered deviation is a decision made in secret. |
-| "It's a small task, I'll just commit it" | Every commit goes through your human partner's review of the staged diff. Stage and stop. |
-| "I'll write the ledger lines after a few tasks" | Compaction does not wait for a convenient moment. One line per task, in the same message as the commit. |
-| "Tests should pass, the change was trivial" | "Should" is not evidence. The contract requires the command and its output. |
+| Excuse                                                             | Reality                                                                                                     |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| "They said implement it, and the repo is on main, so main is fine" | The request is to do the work, not where to put it. Branch first; they merge when they're ready.            |
+| "I remember what Task N says"                                      | You remember a summary. The brief has the exact values. Read it.                                            |
+| "The plan's code is right, skip watching the test fail"            | A test you never saw fail proves nothing. It is one step. Run it.                                           |
+| "I'll run the full suite at the end instead of per step"           | Per-step runs are how you learn which step broke it. The end-of-task run is the contract, not a substitute. |
+| "The plan is wrong here, I'll just do the right thing"             | Ask, then ledger the ruling. Unledgered deviation is a decision made in secret.                             |
+| "It's a small task, I'll just commit it"                           | Every commit goes through your human partner's review of the staged diff. Stage and stop.                   |
+| "I'll write the ledger lines after a few tasks"                    | Compaction does not wait for a convenient moment. One line per task, in the same message as the commit.     |
+| "Tests should pass, the change was trivial"                        | "Should" is not evidence. The contract requires the command and its output.                                 |

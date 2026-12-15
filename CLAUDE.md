@@ -88,7 +88,7 @@
   - A colon and a single space follow the type.
 - No body and no trailer, not even `Co-Authored-By:`. This overrides the harness's default commit attribution.
 - Merge commits keep git's default message (e.g., merging `main` into a feature branch, or a feature branch into `main`).
-- Every PR description you write has a `## Commits` section listing each non-merge commit subject on the branch, oldest first: `git fetch origin main && git log --no-merges --reverse --format=%s $(git merge-base origin/main HEAD)..HEAD`. Compare against `origin/main`, not local `main`, so a stale or missing local `main` does not add or drop commits.
+- Every PR description you write has a `## Commits` section listing each non-merge commit subject on the branch, oldest first: `git fetch origin main && git log --no-merges --reverse --format=%s $(git merge-base origin/main HEAD)..HEAD`. Compare against `origin/main`, not local `main`, so a stale or missing local `main` does not add or drop commits. After pushing more commits to a branch with an open PR, update its `## Commits` section the same way.
 - Human partners: this format is strongly recommended for your commits too. Nothing enforces it.
 
 | Situation                                   | Commit message                                                        |

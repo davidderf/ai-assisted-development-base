@@ -32,7 +32,8 @@ ledger and the tool results carry the record.
 **Review gate per task:** Never commit on your own. At the end of each
 task, stage its changes by path, then stop and present them to your human
 partner: the staged diff summary, the tests you ran and their results, any
-rulings, and a suggested commit message. Commit only after they approve,
+rulings, and a suggested one-line commit message per CLAUDE.md Commit
+Messages. Commit only after they approve,
 then push the commit to origin and take the next task. Between gates,
 work without "should I continue?" check-ins.
 

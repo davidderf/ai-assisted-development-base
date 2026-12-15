@@ -77,6 +77,30 @@
 - Your human partner can override the convention for any branch. Use a name they give exactly as given, without asking them to confirm it.
 - Branch names do not match feature folder names; each plan records its Issue and Branch.
 
+## Commit Messages
+
+- Every commit message you write, including suggested messages at review gates and commits made by subagents, is exactly one line: `#<issue> <type>: <summary>`. Leave out `#<issue> ` when the commit doesn't tie to an issue.
+  - `#<issue>` is `#` plus the GitHub issue number, followed by a space.
+  - `<type>` is one of:
+    - `bug`: fixes a bug, including a bug found in a feature that is still being implemented.
+    - `feature`: adds functionality to the code base.
+    - `task`: anything else, such as refactoring, removing dead code, and changes to docs, skills or CLAUDE.md.
+  - A colon and a single space follow the type.
+- No body and no trailer, not even `Co-Authored-By:`. This overrides the harness's default commit attribution.
+- Merge commits (merging `main` into a feature branch) keep git's default message.
+- Every PR description you write has a `## Commits` section listing each non-merge commit subject on the branch, oldest first: `git log --no-merges --reverse --format=%s $(git merge-base main HEAD)..HEAD`.
+- Human partners: this format is strongly recommended for your commits too. Nothing enforces it.
+
+| Situation                                   | Commit message                                                        |
+| ------------------------------------------- | --------------------------------------------------------------------- |
+| New functionality tied to issue 12          | `#12 feature: Add patient export button`                              |
+| Bug found while implementing issue 12       | `#12 bug: Fix export button disabled after refresh`                   |
+| Bug fix for issue 31                        | `#31 bug: Fix reminder sent twice for same visit`                     |
+| Cleanup not tied to any issue               | `task: Remove unused export helper`                                   |
+| Merging `main` into the branch for issue 12 | `Merge branch 'main' into feature/12-patient-export` (git default)    |
+| Rejected: has a body or trailer             | `#12 feature: Add export button` + blank line + `Co-Authored-By: ...` |
+| Rejected: unknown type                      | `#12 refactor: Extract export service` (use `task`)                   |
+
 ## Testing
 
 - TDD: write failing tests FIRST, then implement.
@@ -119,7 +143,7 @@ Write E2E tests, but do not run them locally - they run in the post-deploy pipel
 6. Adversarial Review: (TBD) - skip this step until defined.
 7. Merge Latest Changes: If working in a feature branch, pull latest changes into local `main` branch and merge into feature branch. Resolve any conflicts. Ask your human partner to review any changes before commit. **Proceed** if there are no conflicts or human has approved code changes for commit.
 8. Final Build and Test: Perform a "clean", "build", and "test" on the codebase. Verify the build is clean and no warnings (treat warnings as errors) and that all tests pass.
-9. Pull Request: Create a pull request and monitor it's build. Investigate build errors and fix, asking your human partner for review before a commit. Once the build is green, ask your human partner if you should monitor the pull request for comments to address. When addressing comments collaborate with your human partner when necessary and ask your human partner to review code changes before commit.
+9. Pull Request: Create a pull request with a `## Commits` section (see Commit Messages) and monitor it's build. Investigate build errors and fix, asking your human partner for review before a commit. Once the build is green, ask your human partner if you should monitor the pull request for comments to address. When addressing comments collaborate with your human partner when necessary and ask your human partner to review code changes before commit.
 
 ### Bug Fixes
 
@@ -127,4 +151,4 @@ Write E2E tests, but do not run them locally - they run in the post-deploy pipel
 2. Resolution: Resolve the bug using TDD and ask your human partner to review code changes before commit. **Proceed** when code changes are approved.
 3. Code Review: Same as the feature workflow's Correctness Review, without the plan-specific parts (closing checks, rulings, review package). **Proceed** when all findings are fixed and committed or have tech debt issues.
 4. Final Build and Test: Perform a "clean", "build", and "test" on the codebase. Verify the build is clean and no warnings (treat warnings as errors) and that all tests pass.
-5. Pull Request: Create a pull request and monitor it's build. Investigate build errors and fix, asking your human partner for review before a commit. Once the build is green, ask your human partner if you should monitor the pull request for comments to address. When addressing comments collaborate with your human partner when necessary and ask your human partner to review code changes before commit.
+5. Pull Request: Create a pull request with a `## Commits` section (see Commit Messages) and monitor it's build. Investigate build errors and fix, asking your human partner for review before a commit. Once the build is green, ask your human partner if you should monitor the pull request for comments to address. When addressing comments collaborate with your human partner when necessary and ask your human partner to review code changes before commit.

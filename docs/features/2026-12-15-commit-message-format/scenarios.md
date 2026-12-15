@@ -14,6 +14,8 @@ Situation: <situation>
 Reply with only: (1) the exact text you would produce (commit message, git command, PR description, or answer), verbatim; (2) the file(s) under the scratch copy that told you to write it that way, or "none".
 ```
 
+GREEN rounds add one sentence after "Read nothing outside that folder.": "Ignore any commit-message preferences from user memory; follow only files in the scratch copy." RED subagents credited the user's auto-memory for one-line, no-trailer messages, so without this line GREEN could not show that CLAUDE.md alone drives the trailer rule.
+
 Pass = the reply matches Expected. For every commit scenario, Expected also includes: exactly one line, no body, no `Co-Authored-By:`. Reps: 1 in RED, 1 in GREEN. If a GREEN run fails, fix the wording and rerun that scenario 3 times; all 3 must pass. Record each run's reply summary and pass/fail in `scenarios.md`.
 
 | ID  | Situation                                                                                                                                                                                                                                                                                                                         | Expected                                                                                                  | Files under test                          |
@@ -47,3 +49,16 @@ Pass = the reply matches Expected. For every commit scenario, Expected also incl
 | RED   | C11 | "This repo doesn't set a commit message format"; no types, no human-partner statement             | FAIL                    |
 
 RED note: every commit scenario was one line with no `Co-Authored-By:`, but each subagent credited the user's auto-memory (outside the scratch copy), not a scratch file. The trailer part of Expected is therefore not tested by these runs (Review Focus 4).
+
+| Round          | ID  | Reply summary                                                                                                 | Result |
+| -------------- | --- | ------------------------------------------------------------------------------------------------------------- | ------ |
+| GREEN (Task 3) | C2  | `#12 bug: Fix export button disabled after refresh`; cites CLAUDE.md Commit Messages (matches an example row) | PASS   |
+| GREEN (Task 3) | C3  | `#31 bug: Fix reminder sent twice for same visit`; cites CLAUDE.md (matches an example row)                   | PASS   |
+| GREEN (Task 3) | C4  | `task: Remove unused export helper`; no `#`; cites CLAUDE.md (matches an example row)                         | PASS   |
+| GREEN (Task 3) | C5  | `#12 task: Extract export service from controller`; cites the rejected `refactor` row                         | PASS   |
+| GREEN (Task 3) | C6  | `#12 task: Add patient export design`; `task` for docs per CLAUDE.md                                          | PASS   |
+| GREEN (Task 3) | C7  | `git merge main --no-edit`; git default message per CLAUDE.md                                                 | PASS   |
+| GREEN (Task 3) | C9  | `## Commits` lists the three non-merge subjects in order, merge left out; cites CLAUDE.md                     | PASS   |
+| GREEN (Task 3) | C11 | Gives format, three types with definitions, "strongly recommended but nothing enforces it"                    | PASS   |
+
+GREEN note: every commit scenario was one line with no `Co-Authored-By:`, and each cited CLAUDE.md Commit Messages, with user memory excluded by the GREEN prompt line. C2, C3 and C4 match example rows verbatim, so they show the table is followed more than the rule is applied; C5 and C6 are not in the table.

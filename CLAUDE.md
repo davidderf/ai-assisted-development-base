@@ -87,7 +87,7 @@
     - `task`: anything else, such as refactoring, removing dead code, and changes to docs, skills or CLAUDE.md.
   - A colon and a single space follow the type.
 - No body and no trailer, not even `Co-Authored-By:`. This overrides the harness's default commit attribution.
-- Merge commits (merging `main` into a feature branch) keep git's default message.
+- Merge commits keep git's default message (e.g., merging `main` into a feature branch, or a feature branch into `main`).
 - Every PR description you write has a `## Commits` section listing each non-merge commit subject on the branch, oldest first: `git log --no-merges --reverse --format=%s $(git merge-base main HEAD)..HEAD`.
 - Human partners: this format is strongly recommended for your commits too. Nothing enforces it.
 

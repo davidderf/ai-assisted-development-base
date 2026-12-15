@@ -16,7 +16,14 @@
     ]
   },
   "permissions": {
-    "ask": ["Bash(git commit:*)"],
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git fetch:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git checkout -b:*)",
+      "Bash(git diff:*)"
+    ],
+    "ask": [],
     "deny": [
       "Bash(git push --force:*)",
       "Bash(git push -f:*)",

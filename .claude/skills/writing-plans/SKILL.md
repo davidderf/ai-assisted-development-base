@@ -143,7 +143,7 @@ Expected: PASS
 git add -- tests/path/test.py src/path/file.py
 ```
 
-Suggested commit message: `add specific feature`. Wait for approval before committing.
+Suggested commit message (one line, per CLAUDE.md Commit Messages): `#42 feature: Add visit history export`. Wait for approval before committing.
 ````
 
 ## What a Step Contains

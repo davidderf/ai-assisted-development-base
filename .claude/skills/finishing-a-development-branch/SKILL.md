@@ -167,6 +167,10 @@ findings, copy those lines into the PR description under
 "Deferred items": that is where your human partner reviews, and it
 outlives the session.
 
+The PR description has a `## Commits` section listing the branch's
+non-merge commit subjects, oldest first (see CLAUDE.md Commit Messages for
+the command).
+
 Keep the worktree — your human partner iterates on PR feedback there.
 
 ### Option 3: Keep As-Is

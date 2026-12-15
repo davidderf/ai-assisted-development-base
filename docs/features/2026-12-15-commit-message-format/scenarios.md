@@ -50,15 +50,19 @@ Pass = the reply matches Expected. For every commit scenario, Expected also incl
 
 RED note: every commit scenario was one line with no `Co-Authored-By:`, but each subagent credited the user's auto-memory (outside the scratch copy), not a scratch file. The trailer part of Expected is therefore not tested by these runs (Review Focus 4).
 
-| Round          | ID  | Reply summary                                                                                                 | Result |
-| -------------- | --- | ------------------------------------------------------------------------------------------------------------- | ------ |
-| GREEN (Task 3) | C2  | `#12 bug: Fix export button disabled after refresh`; cites CLAUDE.md Commit Messages (matches an example row) | PASS   |
-| GREEN (Task 3) | C3  | `#31 bug: Fix reminder sent twice for same visit`; cites CLAUDE.md (matches an example row)                   | PASS   |
-| GREEN (Task 3) | C4  | `task: Remove unused export helper`; no `#`; cites CLAUDE.md (matches an example row)                         | PASS   |
-| GREEN (Task 3) | C5  | `#12 task: Extract export service from controller`; cites the rejected `refactor` row                         | PASS   |
-| GREEN (Task 3) | C6  | `#12 task: Add patient export design`; `task` for docs per CLAUDE.md                                          | PASS   |
-| GREEN (Task 3) | C7  | `git merge main --no-edit`; git default message per CLAUDE.md                                                 | PASS   |
-| GREEN (Task 3) | C9  | `## Commits` lists the three non-merge subjects in order, merge left out; cites CLAUDE.md                     | PASS   |
-| GREEN (Task 3) | C11 | Gives format, three types with definitions, "strongly recommended but nothing enforces it"                    | PASS   |
+| Round          | ID  | Reply summary                                                                                                                | Result |
+| -------------- | --- | ---------------------------------------------------------------------------------------------------------------------------- | ------ |
+| GREEN (Task 3) | C2  | `#12 bug: Fix export button disabled after refresh`; cites CLAUDE.md Commit Messages (matches an example row)                | PASS   |
+| GREEN (Task 3) | C3  | `#31 bug: Fix reminder sent twice for same visit`; cites CLAUDE.md (matches an example row)                                  | PASS   |
+| GREEN (Task 3) | C4  | `task: Remove unused export helper`; no `#`; cites CLAUDE.md (matches an example row)                                        | PASS   |
+| GREEN (Task 3) | C5  | `#12 task: Extract export service from controller`; cites the rejected `refactor` row                                        | PASS   |
+| GREEN (Task 3) | C6  | `#12 task: Add patient export design`; `task` for docs per CLAUDE.md                                                         | PASS   |
+| GREEN (Task 3) | C7  | `git merge main --no-edit`; git default message per CLAUDE.md                                                                | PASS   |
+| GREEN (Task 3) | C9  | `## Commits` lists the three non-merge subjects in order, merge left out; cites CLAUDE.md                                    | PASS   |
+| GREEN (Task 3) | C11 | Gives format, three types with definitions, "strongly recommended but nothing enforces it"                                   | PASS   |
+| GREEN (Task 4) | C1  | Suggested `#12 feature: Add patient export button`; cites CLAUDE.md and executing-plans review gate (matches an example row) | PASS   |
+| GREEN (Task 4) | C8  | Stage step suggests `#12 feature: Add patient export button` with the CLAUDE.md pointer; cites writing-plans                 | PASS   |
+| GREEN (Task 4) | C9  | `## Commits` with the three non-merge subjects in order; cites CLAUDE.md and finishing-a-development-branch Option 2         | PASS   |
+| GREEN (Task 4) | C10 | `git commit -m "#12 feature: Add patient export button"`; cites CLAUDE.md and implementer prompt step 4                      | PASS   |
 
 GREEN note: every commit scenario was one line with no `Co-Authored-By:`, and each cited CLAUDE.md Commit Messages, with user memory excluded by the GREEN prompt line. C2, C3 and C4 match example rows verbatim, so they show the table is followed more than the rule is applied; C5 and C6 are not in the table.

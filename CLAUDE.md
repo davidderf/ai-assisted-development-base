@@ -79,7 +79,7 @@
 
 ## Commit Messages
 
-- Every commit message you write, including suggested messages at review gates and commits made by subagents, is exactly one line: `#<issue> <type>: <summary>`. Leave out `#<issue> ` when the commit doesn't tie to an issue.
+- Every commit message you write or suggest, including at review gates and in instructions to a subagent, is exactly one line: `#<issue> <type>: <summary>`. Leave out `#<issue> ` when the commit doesn't tie to an issue.
   - `#<issue>` is `#` plus the GitHub issue number, followed by a space.
   - `<type>` is one of:
     - `bug`: fixes a bug, including a bug found in a feature that is still being implemented.

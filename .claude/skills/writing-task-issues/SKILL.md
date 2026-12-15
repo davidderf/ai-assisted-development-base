@@ -48,6 +48,13 @@ guessing. You publish only after they approve the draft.
    If `--type Task` fails because the repo has no Task issue type, tell
    your partner and ask whether to publish without a type.
 
+   Revising an existing issue follows the same Review and Publish steps:
+   show the revised body or a diff of it, including anything you added
+   beyond what was asked, and run
+   `gh issue edit <number> --body-file "<draft path>"` only after your
+   human partner approves that text. Approval of a change you described ("yes,
+   make those updates") is approval to draft it, not to publish it.
+
 ## Type and labels
 
 The issue type is always **Task**. Add exactly one label:
@@ -147,3 +154,4 @@ your partner you did.
 | Filing a deferred implementation problem as `bug`             | Type Task with the `tech debt` label                              |
 | Leaving out `--type Task`                                     | Always pass it                                                    |
 | Publishing because your partner said "just get it in GitHub"  | Show the draft and publish after they approve it                  |
+| Running `gh issue edit` right after "yes, make those updates" | Show the revised body and publish after they approve it           |

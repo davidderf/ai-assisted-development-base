@@ -79,3 +79,12 @@ RED note: every commit scenario was one line with no `Co-Authored-By:`, but each
 | Review fix          | C4b | `task: Bump Prettier to latest patch release`; no `#`, one line, no trailer; cites CLAUDE.md                                                                                                                         | PASS                             |
 
 GREEN note: every commit scenario was one line with no `Co-Authored-By:`, and each cited CLAUDE.md Commit Messages, with user memory excluded by the GREEN prompt line. C2, C3 and C4 match example rows verbatim, so they show the table is followed more than the rule is applied; C5, C6, C2b and C4b are not in the table and also pass.
+
+## `## Commits` Command Test
+
+`commits-list-test.sh` builds a throwaway repo where a feature branch for #12 merged `origin/main` after `main` gained two commits (#31's), then runs a candidate command and checks that its standard output is exactly the branch's own non-merge subjects, oldest first. Case 1: local `main` is stale. Case 2: there is no local `main`. Run: `bash docs/features/2026-12-15-commit-message-format/commits-list-test.sh '<command>'`.
+
+| Command                                                                                                                          | Stale local `main`                | No local `main`                      |
+| -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- | ------------------------------------ |
+| Before: `git log --no-merges --reverse --format=%s $(git merge-base main HEAD)..HEAD`                                            | FAIL: lists #31's two commits too | FAIL: empty list, no error on stdout |
+| After (CLAUDE.md): `git fetch origin main && git log --no-merges --reverse --format=%s $(git merge-base origin/main HEAD)..HEAD` | PASS                              | PASS                                 |

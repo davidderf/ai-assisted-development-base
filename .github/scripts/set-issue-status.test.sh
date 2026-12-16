@@ -33,10 +33,11 @@ STATUS${T}S_np${T}Not planned
 STATUS${T}S_dup${T}Duplicate"
 USAGE='Usage: set-issue-status.sh <issue-number> "<status name>"'
 
-# Sets up the fake for the next case: $1 is the issue's current status name (may be empty).
+# Sets up the fake for the next case: $1 is the issue's current status name (may be empty),
+# $2 its state (OPEN by default, or CLOSED).
 fake_issue() {
   unset FAKE_READ_ERR FAKE_READ_EXIT FAKE_SET_ERR FAKE_SET_EXIT
-  export FAKE_READ_OUT="ISSUE${T}I_12${T}$1
+  export FAKE_READ_OUT="ISSUE${T}I_12${T}${2:-OPEN}${T}$1
 $STATUSES"
 }
 
@@ -79,7 +80,7 @@ fake_issue "Backlog"
 check T4 "" "Status \"Shipped\" not found. This repository's statuses: Draft, Backlog, Todo, In progress, In review, Done, Not planned, Duplicate" 1 no-mutation -- 12 "Shipped"
 
 fake_issue "Backlog"
-export FAKE_READ_OUT="ISSUE${T}I_12${T}Backlog"
+export FAKE_READ_OUT="ISSUE${T}I_12${T}OPEN${T}Backlog"
 check T5 "" 'Status "Done" not found. This repository has no issue statuses.' 1 no-mutation -- 12 "Done"
 
 fake_issue "Backlog"
@@ -107,6 +108,12 @@ check T12 "#12 is already Done; not changed" "" 0 no-mutation -- 12 "In progress
 
 fake_issue "Not planned"
 check T13 "#12 is already Not planned; not changed" "" 0 no-mutation -- 12 "In review"
+
+fake_issue "" CLOSED
+check T14 "#12 is closed; not changed" "" 0 no-mutation -- 12 "In progress"
+
+fake_issue "" CLOSED
+check T15 "Set #12 to Done" "" 0 set:S_done -- 12 "Done"
 
 rm -rf "$ROOT"
 exit $fail

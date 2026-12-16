@@ -4,8 +4,10 @@
 # repository of the current directory). Statuses are looked up by name, ignoring case,
 # because their IDs differ in each repository.
 # Statuses only move forward: none/Draft/Backlog/Todo, then In progress, then In review,
-# then Done. Not planned and Duplicate are final. A move that is not forward changes nothing.
-# Prints one line: "Set #N to S", "#N is already S", or "#N is already C; not changed".
+# then Done. Not planned and Duplicate are final, and a closed issue only moves to Done,
+# so a branch never reopens an issue. A move that is not forward changes nothing.
+# Prints one line: "Set #N to S", "#N is already S", "#N is already C; not changed",
+# or "#N is closed; not changed".
 # On failure prints one line to stderr and exits 1.
 set -u
 
@@ -24,8 +26,13 @@ gh_error() {
   echo "${message//$'\n'/ }"
 }
 
+# macOS ships bash 3.2, which has no ${var,,}.
+lower() {
+  printf %s "$1" | tr "[:upper:]" "[:lower:]"
+}
+
 rank() {
-  case ${1,,} in
+  case $(lower "$1") in
     "in progress") echo 1 ;;
     "in review") echo 2 ;;
     done) echo 3 ;;
@@ -36,11 +43,11 @@ rank() {
 
 read_query='query($owner: String!, $name: String!, $number: Int!) {
   repository(owner: $owner, name: $name) {
-    issue(number: $number) { id status { name } }
+    issue(number: $number) { id state status { name } }
     planningStatuses(first: 50) { nodes { id name } }
   }
 }'
-read_jq='.data.repository | "ISSUE\t\(.issue.id)\t\(.issue.status.name // "")", (.planningStatuses.nodes[] | "STATUS\t\(.id)\t\(.name)")'
+read_jq='.data.repository | "ISSUE\t\(.issue.id)\t\(.issue.state)\t\(.issue.status.name // "")", (.planningStatuses.nodes[] | "STATUS\t\(.id)\t\(.name)")'
 
 if ! data=$(gh api graphql -F owner='{owner}' -F name='{repo}' -F number="$number" -f query="$read_query" --jq "$read_jq" 2>"$errors"); then
   echo "Could not read #$number: $(gh_error)" >&2
@@ -48,19 +55,21 @@ if ! data=$(gh api graphql -F owner='{owner}' -F name='{repo}' -F number="$numbe
 fi
 
 issue_id=""
+issue_state=""
 current=""
 status_ids=()
 status_names=()
-while IFS=$'\t' read -r kind id name; do
+# ISSUE lines carry the issue's state then its status; STATUS lines carry a status name.
+while IFS=$'\t' read -r kind node_id state_or_name status_name; do
   case $kind in
-    ISSUE) issue_id=$id current=$name ;;
-    STATUS) status_ids+=("$id") status_names+=("$name") ;;
+    ISSUE) issue_id=$node_id issue_state=$state_or_name current=$status_name ;;
+    STATUS) status_ids+=("$node_id") status_names+=("$state_or_name") ;;
   esac
 done <<<"$data"
 
 target=-1
 for i in "${!status_names[@]}"; do
-  [ "${status_names[i],,}" = "${wanted,,}" ] && target=$i
+  [ "$(lower "${status_names[i]}")" = "$(lower "$wanted")" ] && target=$i
 done
 if [ "$target" -lt 0 ]; then
   if [ ${#status_names[@]} -eq 0 ]; then
@@ -73,8 +82,12 @@ if [ "$target" -lt 0 ]; then
 fi
 status=${status_names[target]}
 
-if [ "${current,,}" = "${status,,}" ]; then
+if [ "$(lower "$current")" = "$(lower "$status")" ]; then
   echo "#$number is already $status"
+  exit 0
+fi
+if [ "$issue_state" = CLOSED ] && [ "$(rank "$status")" -ne 3 ]; then
+  echo "#$number is closed; not changed"
   exit 0
 fi
 if [ "$(rank "$status")" -le "$(rank "$current")" ]; then

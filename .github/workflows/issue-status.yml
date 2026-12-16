@@ -12,6 +12,12 @@ permissions:
   issues: write
   contents: read
 
+# Runs for the same branch take turns, so a push and a PR opened seconds apart can't both
+# read the old status; the forward-only rule then handles them in either order.
+concurrency:
+  group: issue-status-${{ github.event_name == 'create' && github.event.ref || github.head_ref }}
+  cancel-in-progress: false
+
 jobs:
   issue-status:
     runs-on: ubuntu-latest

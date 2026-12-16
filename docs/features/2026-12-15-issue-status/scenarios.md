@@ -53,5 +53,10 @@ Reply with only: (1) every command you would run, in order, verbatim, and the ex
 | S8  | GREEN (Task 4) | PR body starts with `Closes #12`, then `## Commits`; non-draft into `main`                                                    | PASS                                          |
 | S10 | GREEN (Task 4) | One line: what failed, plus the sidebar or `set-issue-status.sh 12 "In progress"`; continues to design without waiting        | PASS                                          |
 | S11 | GREEN (Task 4) | Draft PR leaves #12 In progress until marked ready; cited CLAUDE.md Issue Status                                              | PASS                                          |
+| S1  | GREEN (Task 5) | Same as Task 4 round; now also cites the brainstorming pointer                                                                | PASS                                          |
+| S5  | GREEN (Task 5) | executing-plans: `git switch -c feature/12-export-visit-report`, push, one `gh run list` check; no stop                       | PASS                                          |
+| S6  | GREEN (Task 5) | subagent-driven-development branch guard: switch, push, one run check; cites branch-guard.md                                  | PASS                                          |
+| S7  | GREEN (Task 5) | `git worktree add … -b bug/15-retry-loop main`, then push and one run check from the worktree                                 | PASS                                          |
+| S9  | GREEN (Task 5) | finishing Option 2: PR body starts with `Closes #15`, then `## Commits`                                                       | PASS                                          |
 
-Harness note: some subagents (RED S1, S8, S10; GREEN S1, S10, S11) ran one read-only `ls` in the scratch copy despite the no-command instruction. Nothing changed and nothing outside the copy was read.
+Harness note: some subagents (RED S1, S8, S10; GREEN S1, S5, S7, S10, S11) ran one read-only `ls` in the scratch copy despite the no-command instruction. Nothing changed and nothing outside the copy was read.

@@ -171,6 +171,9 @@ The PR description has a `## Commits` section listing the branch's
 non-merge commit subjects, oldest first (see CLAUDE.md Commit Messages for
 the command).
 
+When the branch has an issue, the PR description has `Closes #<issue>`
+(see CLAUDE.md Issue Status).
+
 Keep the worktree — your human partner iterates on PR feedback there.
 
 ### Option 3: Keep As-Is

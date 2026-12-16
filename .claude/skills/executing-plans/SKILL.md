@@ -104,7 +104,9 @@ prints `main` or `master`, create a branch for this plan before touching
 any file (a worktree via using-git-worktrees, or at least
 `git switch` to the plan's **Branch:** if it exists, otherwise
 `git switch -c` a branch named per CLAUDE.md Branch Naming, e.g.
-`feature/42-export-visit-history`), and make every commit there. This
+`feature/42-export-visit-history`), and make every commit there. When
+you create a new branch with an issue number, push it right away and
+check its issue-status run (see CLAUDE.md Issue Status). This
 is not a stop: it needs no permission, so do it and keep going. Commit on
 main only when your human partner has said in so many words to work on
 main. "Execute the plan", "implement it" and "go ahead" are requests to do

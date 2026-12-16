@@ -124,6 +124,8 @@ git worktree add "$worktree_path" -b "$BRANCH_NAME"
 cd "$worktree_path"
 ```
 
+When you create a new branch with an issue number, here or through a native tool in 1a, push it right away and check its issue-status run (see CLAUDE.md Issue Status).
+
 **Sandbox fallback:** If `git worktree add` fails with a permission error (sandbox denial), tell the user the sandbox blocked worktree creation and you're working in the current directory instead. Then run setup and baseline tests in place.
 
 ## Step 2: Project Setup

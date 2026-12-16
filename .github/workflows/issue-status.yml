@@ -1,0 +1,47 @@
+# Moves an issue's built-in Status forward as its branch and pull request advance:
+# branch pushed -> In progress, PR ready for review -> In review, PR merged -> Done.
+# The issue number comes from the branch name (see CLAUDE.md Issue Status).
+name: issue-status
+
+on:
+  create:
+  pull_request:
+    types: [opened, ready_for_review, closed]
+
+permissions:
+  issues: write
+  contents: read
+
+# Runs for the same branch take turns, so a push and a PR opened seconds apart can't both
+# read the old status; the forward-only rule then handles them in either order.
+concurrency:
+  group: issue-status-${{ github.event_name == 'create' && github.event.ref || github.head_ref }}
+  cancel-in-progress: false
+
+jobs:
+  issue-status:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set issue status
+        # Event values reach the scripts only through env: a branch name is input
+        # from whoever pushed it and must never be expanded inside run.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_ACTION: ${{ github.event.action }}
+          REF_TYPE: ${{ github.event.ref_type }}
+          BRANCH: ${{ github.event_name == 'create' && github.event.ref || github.head_ref }}
+          IS_DRAFT: ${{ github.event.pull_request.draft }}
+          IS_MERGED: ${{ github.event.pull_request.merged }}
+          BASE_BRANCH: ${{ github.base_ref }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          mapping=$(bash .github/scripts/status-for-event.sh)
+          if [ -z "$mapping" ]; then
+            echo "No issue status change"
+            exit 0
+          fi
+          IFS=$'\t' read -r issue status <<<"$mapping"
+          bash .github/scripts/set-issue-status.sh "$issue" "$status"

@@ -282,7 +282,9 @@ builder check.
 day the feature's design starts (today, not the day its issue was filed;
 reuse the folder if one exists for this feature). Before writing it, if you
 are not already on this work's branch, create the branch from `main`, named
-per CLAUDE.md Branch Naming. Stage it by path (`git add -- "<path>"`)
+per CLAUDE.md Branch Naming; when the new branch has an issue number, push
+it right away and check its issue-status run (see CLAUDE.md Issue Status).
+Stage it by path (`git add -- "<path>"`)
 and never commit it: your human partner reviews the staged change and
 approves the commit. Otherwise, pick a sensible place and say where. Your
 human partner's preferences override both.

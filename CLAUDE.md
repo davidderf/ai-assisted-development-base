@@ -70,8 +70,9 @@
 | `spike/`   | Timeboxed research (issues labeled `spike`)                                                                                                            | Required     |
 | `chore/`   | Everything that doesn't fit another prefix: tooling, dependencies, config, docs, refactoring, tech debt cleanup                                        | Optional     |
 
-- Slug: lowercase kebab-case, a few words from the issue title, ASCII letters, digits and hyphens only (e.g., `feature/42-export-visit-history`, `chore/bump-prettier`).
+- Slug: lowercase kebab-case, a few words from the issue title, ASCII letters, digits and hyphens only (e.g., `feature/42-export-visit-history`, `chore/bump-prettier`). A `chore/` slug with no issue must not start with a digit, or the `issue-status` workflow reads it as an issue number (e.g., `chore/deps-bump-2026`, not `chore/2026-deps-bump`).
 - Create the branch from `main`, even when another branch is checked out, before writing the first file of the work.
+- After creating a branch with an issue number, push it right away (see Issue Status).
 - If the working tree has uncommitted changes, stop before switching branches and ask your human partner whether to stash or revert them.
 - No issue number for a `feature/`, `bug/`, `hotfix/` or `spike/` branch: do not create the branch. Ask your human partner for the issue number or offer to file the issue first.
 - Your human partner can override the convention for any branch. Use a name they give exactly as given, without asking them to confirm it.
@@ -100,6 +101,23 @@
 | Merging `main` into the branch for issue 12 | `Merge branch 'main' into feature/12-patient-export` (git default)    |
 | Rejected: has a body or trailer             | `#12 feature: Add export button` + blank line + `Co-Authored-By: ...` |
 | Rejected: unknown type                      | `#12 refactor: Extract export service` (use `task`)                   |
+
+## Issue Status
+
+- The `issue-status` workflow ([.github/workflows/issue-status.yml](.github/workflows/issue-status.yml)) sets each issue's built-in Status from its branch name (`<prefix>/<issue-number>-<slug>`), for agent and human work alike. Statuses only move forward: it never moves an issue back or reopens a closed one. Branches with no issue number change nothing.
+
+| Event                                                                                     | Status      |
+| ----------------------------------------------------------------------------------------- | ----------- |
+| Branch pushed for the first time                                                          | In progress |
+| Non-draft pull request into the default branch opened, or a draft marked ready for review | In review   |
+| Pull request into the default branch merged                                               | Done        |
+
+- Push each new branch that has an issue number right after creating it, so the issue shows In progress when design or investigation starts: `git push -u origin <branch>`. Then check its run once it has finished: find it with `gh run list --workflow issue-status.yml --branch <branch> --limit 1`, and if it is still queued or in progress, wait with `gh run watch <run-id> --exit-status`.
+- Every PR description for a branch with an issue has `Closes #<issue>`.
+- A draft PR leaves the issue In progress until it is marked ready for review.
+- GitHub does not run the workflow for a PR that has merge conflicts with its base, so a PR opened or marked ready while it conflicts leaves the issue In progress. Set In review by hand (the manual step below).
+- When an `issue-status` run fails, tell your human partner in one line what failed and the manual step: set Status in the issue's sidebar, or run `bash .github/scripts/set-issue-status.sh <issue-number> "<status>"`. Then continue the workflow without waiting. A failed run never blocks a merge.
+- A failed Done run after a merge reaches whoever merged, through GitHub's failed-run email.
 
 ## Testing
 
@@ -143,7 +161,7 @@ Write E2E tests, but do not run them locally - they run in the post-deploy pipel
 6. Adversarial Review: (TBD) - skip this step until defined.
 7. Merge Latest Changes: If working in a feature branch, pull latest changes into local `main` branch and merge into feature branch. Resolve any conflicts. Ask your human partner to review any changes before commit. **Proceed** if there are no conflicts or human has approved code changes for commit.
 8. Final Build and Test: Perform a "clean", "build", and "test" on the codebase. Verify the build is clean and no warnings (treat warnings as errors) and that all tests pass.
-9. Pull Request: Create a pull request with a `## Commits` section (see Commit Messages) and monitor it's build. Investigate build errors and fix, asking your human partner for review before a commit. Once the build is green, ask your human partner if you should monitor the pull request for comments to address. When addressing comments collaborate with your human partner when necessary and ask your human partner to review code changes before commit.
+9. Pull Request: Create a pull request with a `## Commits` section (see Commit Messages) and `Closes #<issue>` (see Issue Status), and monitor it's build. Investigate build errors and fix, asking your human partner for review before a commit. Once the build is green, ask your human partner if you should monitor the pull request for comments to address. When addressing comments collaborate with your human partner when necessary and ask your human partner to review code changes before commit.
 
 ### Bug Fixes
 
@@ -151,4 +169,4 @@ Write E2E tests, but do not run them locally - they run in the post-deploy pipel
 2. Resolution: Resolve the bug using TDD and ask your human partner to review code changes before commit. **Proceed** when code changes are approved.
 3. Code Review: Same as the feature workflow's Correctness Review, without the plan-specific parts (closing checks, rulings, review package). **Proceed** when all findings are fixed and committed or have tech debt issues.
 4. Final Build and Test: Perform a "clean", "build", and "test" on the codebase. Verify the build is clean and no warnings (treat warnings as errors) and that all tests pass.
-5. Pull Request: Create a pull request with a `## Commits` section (see Commit Messages) and monitor it's build. Investigate build errors and fix, asking your human partner for review before a commit. Once the build is green, ask your human partner if you should monitor the pull request for comments to address. When addressing comments collaborate with your human partner when necessary and ask your human partner to review code changes before commit.
+5. Pull Request: Create a pull request with a `## Commits` section (see Commit Messages) and `Closes #<issue>` (see Issue Status), and monitor it's build. Investigate build errors and fix, asking your human partner for review before a commit. Once the build is green, ask your human partner if you should monitor the pull request for comments to address. When addressing comments collaborate with your human partner when necessary and ask your human partner to review code changes before commit.

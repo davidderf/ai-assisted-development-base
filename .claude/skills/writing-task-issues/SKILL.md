@@ -15,7 +15,8 @@ criteria someone can test. How to build it is the design's job, not the
 issue's.
 
 You get the content by interviewing your human partner, not by
-guessing. You publish only after they approve the draft.
+guessing. You publish once the interview is done, and they review the
+issue on GitHub.
 
 ## Process
 
@@ -34,26 +35,31 @@ guessing. You publish only after they approve the draft.
    concrete values. If your partner says they're short on time, ask only
    the questions that block an acceptance criterion, all in one message.
 
-3. **Draft** the issue in the format below, in a temp file outside the
-   repo (the session scratchpad). Classify it (see Type and labels).
-4. **Review.** Show your partner the title, type, labels, and full body.
-   Revise until they approve it. If anything is unresolved, it stays
-   under Open Questions only when your partner chose to leave it open.
-5. **Publish** after explicit approval, then reply with the issue URL:
+3. **Write** the issue in the format below and classify it (see Type and
+   labels). Before posting, check that it has no real or realistic patient
+   details or secrets (see Data in issues): GitHub keeps the edit history,
+   so a later edit doesn't remove them. If anything is unresolved, it goes
+   under Open Questions only when your human partner chose to leave it open.
+4. **Publish** without asking for approval of the text:
 
    ```bash
-   gh issue create --type Task --title "<title>" --label "<label>" --body-file "<draft path>"
+   gh issue create --type Task --title "<title>" --label "<label>" --body-file "<temp file>"
    ```
+
+   The body file is only for passing the text to `gh`: keep it outside the
+   repo (the session scratchpad) and don't present it for review.
 
    If `--type Task` fails because the repo has no Task issue type, tell
    your partner and ask whether to publish without a type.
 
-   Revising an existing issue follows the same Review and Publish steps:
-   show the revised body or a diff of it, including anything you added
-   beyond what was asked, and run
-   `gh issue edit <number> --body-file "<draft path>"` only after your
-   human partner approves that text. Approval of a change you described ("yes,
-   make those updates") is approval to draft it, not to publish it.
+5. **Review on GitHub.** Give your human partner the issue URL and ask for
+   feedback, in chat or as issue comments. Apply it with
+   `gh issue edit <number> --body-file "<temp file>"` and reply with the URL
+   and a short summary of what changed. Repeat until they approve.
+
+Revising an existing issue works the same way: once your human partner asks
+for the change, edit the issue, then give them the URL and a summary that
+includes anything you added beyond what was asked.
 
 ## Type and labels
 
@@ -153,5 +159,4 @@ your partner you did.
 | Criteria like "Tests cover X" or "Index added via migration"  | Given/When/Then behavior; the design and CLAUDE.md cover the rest |
 | Filing a deferred implementation problem as `bug`             | Type Task with the `tech debt` label                              |
 | Leaving out `--type Task`                                     | Always pass it                                                    |
-| Publishing because your partner said "just get it in GitHub"  | Show the draft and publish after they approve it                  |
-| Running `gh issue edit` right after "yes, make those updates" | Show the revised body and publish after they approve it           |
+| Showing a draft in chat or a local file for approval          | Publish it, then give them the URL to review                      |

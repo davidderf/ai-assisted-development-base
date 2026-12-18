@@ -1,22 +1,15 @@
 #!/usr/bin/env bash
 # Usage: bash .github/scripts/status-for-event.test.sh
-# Checks which issue and status status-for-event.sh picks for each GitHub event.
+# Checks which issue and status status-for-event.sh picks when a branch or tag is created.
 set -u
 SCRIPT="$(cd "$(dirname "$0")" && pwd)/status-for-event.sh"
 ROOT=$(mktemp -d)
 cd "$ROOT" || exit 1
 T=$'\t'
 
-# Resets the environment to an opened, non-draft PR from feature/12-export-visit-report into main.
-pr_event() {
-  export EVENT_NAME=pull_request EVENT_ACTION=$1 REF_TYPE="" BRANCH=feature/12-export-visit-report
-  export IS_DRAFT=false IS_MERGED=false BASE_BRANCH=main DEFAULT_BRANCH=main
-}
-
 # Resets the environment to the creation of branch $1.
 create_event() {
-  export EVENT_NAME=create EVENT_ACTION="" REF_TYPE=branch BRANCH=$1
-  export IS_DRAFT="" IS_MERGED="" BASE_BRANCH="" DEFAULT_BRANCH=main
+  export EVENT_NAME=create REF_TYPE=branch BRANCH=$1
 }
 
 fail=0
@@ -59,33 +52,9 @@ create_event feature/12-export-visit-report
 export REF_TYPE=tag
 check E5 ""
 
-pr_event opened
-export IS_DRAFT=true
-check E6 ""
-
-pr_event ready_for_review
-check E7 "12${T}In review"
-
-pr_event opened
-check E8 "12${T}In review"
-
-pr_event opened
-export BASE_BRANCH=feature/9-parent
-check E9 ""
-
-pr_event closed
-export IS_MERGED=true
-check E10 "12${T}Done"
-
-pr_event closed
-export IS_MERGED=true BASE_BRANCH=feature/9-parent
-check E11 ""
-
-pr_event closed
-check E12 ""
-
-pr_event synchronize
-check E13 ""
+create_event feature/12-export-visit-report
+export EVENT_NAME=push
+check E15 ""
 
 create_event 'feature/12-x$(touch pwned)'
 check E14 "12${T}In progress"

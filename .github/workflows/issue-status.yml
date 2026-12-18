@@ -1,22 +1,14 @@
-# Moves an issue's built-in Status forward as its branch and pull request advance:
-# branch pushed -> In progress, PR ready for review -> In review, PR merged -> Done.
-# The issue number comes from the branch name (see CLAUDE.md Issue Status).
+# Moves an issue's built-in Status to In progress when a branch named for it is first
+# pushed. The issue number comes from the branch name. GitHub sets the pull request
+# statuses itself through the PR's `Closes #<issue>` (see CLAUDE.md Issue Status).
 name: issue-status
 
 on:
   create:
-  pull_request:
-    types: [opened, ready_for_review, closed]
 
 permissions:
   issues: write
   contents: read
-
-# Runs for the same branch take turns, so a push and a PR opened seconds apart can't both
-# read the old status; the forward-only rule then handles them in either order.
-concurrency:
-  group: issue-status-${{ github.event_name == 'create' && github.event.ref || github.head_ref }}
-  cancel-in-progress: false
 
 jobs:
   issue-status:
@@ -30,13 +22,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           EVENT_NAME: ${{ github.event_name }}
-          EVENT_ACTION: ${{ github.event.action }}
           REF_TYPE: ${{ github.event.ref_type }}
-          BRANCH: ${{ github.event_name == 'create' && github.event.ref || github.head_ref }}
-          IS_DRAFT: ${{ github.event.pull_request.draft }}
-          IS_MERGED: ${{ github.event.pull_request.merged }}
-          BASE_BRANCH: ${{ github.base_ref }}
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          BRANCH: ${{ github.event.ref }}
         run: |
           mapping=$(bash .github/scripts/status-for-event.sh)
           if [ -z "$mapping" ]; then

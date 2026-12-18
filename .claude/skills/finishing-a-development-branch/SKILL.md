@@ -160,7 +160,8 @@ git push -u origin <feature-branch>
 Then create the pull/merge request against <base-branch> with the forge's
 tooling — its CLI if one is available, or the creation URL most forges
 print when you push — following the repo's PR template and conventions if
-present, and report the URL to your human partner.
+present, and give your human partner the URL to review there. Don't show
+them a draft of the description first.
 
 If a plan executor's final message listed deferred minors or parked
 findings, copy those lines into the PR description under

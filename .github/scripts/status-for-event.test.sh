@@ -52,6 +52,10 @@ create_event feature/12-export-visit-report
 export REF_TYPE=tag
 check E5 ""
 
+create_event feature/12-export-visit-report
+export EVENT_NAME=push
+check E15 ""
+
 create_event 'feature/12-x$(touch pwned)'
 check E14 "12${T}In progress"
 if [ -e pwned ]; then

@@ -112,7 +112,7 @@
 | Non-draft pull request into the default branch opened, or a draft marked ready for review | In review   |
 | Pull request into the default branch merged                                               | Done        |
 
-- Push each new branch that has an issue number right after creating it, so the issue shows In progress when design or investigation starts: `git push -u origin <branch>`. Then check its run once: `gh run list --workflow issue-status.yml --branch <branch> --limit 1`.
+- Push each new branch that has an issue number right after creating it, so the issue shows In progress when design or investigation starts: `git push -u origin <branch>`. Then check its run (spike 19 throwaway conflict): `gh run list --workflow issue-status.yml --branch <branch> --limit 1`.
 - Every PR description for a branch with an issue has `Closes #<issue>`.
 - A draft PR leaves the issue In progress until it is marked ready for review.
 - When an `issue-status` run fails, tell your human partner in one line what failed and the manual step: set Status in the issue's sidebar, or run `bash .github/scripts/set-issue-status.sh <issue-number> "<status>"`. Then continue the workflow without waiting. A failed run never blocks a merge.

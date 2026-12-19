@@ -65,11 +65,11 @@ includes anything you added beyond what was asked.
 
 The issue type is always **Task**. Add exactly one label:
 
-| The issue is...                                                                 | Label         |
-| ------------------------------------------------------------------------------- | ------------- |
-| New behavior or a change to existing behavior                                   | `enhancement` |
-| A question to research before anyone can build (timeboxed)                      | `spike`       |
-| A problem found during implementation and deliberately not fixed in that branch | `tech debt`   |
+| The issue is...                                                                                                              | Label         |
+| ---------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| New behavior or a change to existing behavior                                                                                | `enhancement` |
+| A question to research before anyone can build (timeboxed)                                                                   | `spike`       |
+| A problem found during implementation or review that shows no unexpected behavior, and deliberately not fixed in that branch | `tech debt`   |
 
 ## Issue format
 
@@ -153,10 +153,10 @@ your partner you did.
 
 ## Common Mistakes
 
-| Mistake                                                       | Instead                                                           |
-| ------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Drafting right away and putting the gaps under Open Questions | Interview until every criterion has concrete values               |
-| Criteria like "Tests cover X" or "Index added via migration"  | Given/When/Then behavior; the design and CLAUDE.md cover the rest |
-| Filing a deferred implementation problem as `bug`             | Type Task with the `tech debt` label                              |
-| Leaving out `--type Task`                                     | Always pass it                                                    |
-| Showing a draft in chat or a local file for approval          | Publish it, then give them the URL to review                      |
+| Mistake                                                            | Instead                                                                                                  |
+| ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| Drafting right away and putting the gaps under Open Questions      | Interview until every criterion has concrete values                                                      |
+| Criteria like "Tests cover X" or "Index added via migration"       | Given/When/Then behavior; the design and CLAUDE.md cover the rest                                        |
+| Filing a deferred finding that shows unexpected behavior as a Task | Type Bug through `writing-bug-issues`; every other deferred finding is a Task with the `tech debt` label |
+| Leaving out `--type Task`                                          | Always pass it                                                                                           |
+| Showing a draft in chat or a local file for approval               | Publish it, then give them the URL to review                                                             |

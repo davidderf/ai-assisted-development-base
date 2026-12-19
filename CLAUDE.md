@@ -105,6 +105,7 @@
 ## Issue Status
 
 - Each issue's built-in Status is set from two places. The `issue-status` workflow ([.github/workflows/issue-status.yml](.github/workflows/issue-status.yml)) sets In progress when a branch named for the issue (`<prefix>/<issue-number>-<slug>`) is first pushed, for agent and human work alike. GitHub sets every other status itself, from the PR's `Closes #<issue>`, even when the PR has merge conflicts. The workflow only moves a status forward: a push never moves an issue back from In review or Done, and never reopens a closed issue. Branches with no issue number change nothing.
+- The same run assigns the issue to whoever pushed the branch, only when the issue is open and has no assignee. An existing assignee is never replaced or added to.
 
 | Event                                                                                       | Status              | Set by   |
 | ------------------------------------------------------------------------------------------- | ------------------- | -------- |
@@ -116,7 +117,7 @@
 - Push each new branch that has an issue number right after creating it, so the issue shows In progress when design or investigation starts: `git push -u origin <branch>`. Then check its run once it has finished: find it with `gh run list --workflow issue-status.yml --branch <branch> --limit 1`, and if it is still queued or in progress, wait with `gh run watch <run-id> --exit-status`.
 - Every PR description for a branch with an issue has `Closes #<issue>`. A PR without it doesn't move the issue: add `Closes #<issue>` to the PR description, and GitHub moves the issue. Never set In review or Done by hand or with the script.
 - Pull requests never start an `issue-status` run, so a PR or a merge with no run is expected.
-- When an `issue-status` run fails, tell your human partner in one line what failed and the manual step: set the issue status manually, or run `bash .github/scripts/set-issue-status.sh <issue-number> "In progress"`. Then continue the workflow without waiting. A failed run never blocks a merge.
+- When an `issue-status` run fails, tell your human partner in one line what failed and the manual step: set the issue status manually, or run `bash .github/scripts/set-issue-status.sh <issue-number> "In progress"`. The run assigns the issue only after setting the status, so when either step fails and the issue has no assignee, also give: `gh issue edit <issue-number> --add-assignee <login>`. Then continue the workflow without waiting. A failed run never blocks a merge.
 
 ## Testing
 

@@ -35,6 +35,7 @@ Skills written for this kit rather than taken from superpowers. They live in [.c
 
 | Skill                                                              | Use it to                                                                                                                                                                                    |
 | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [writing-bug-issues](.claude/skills/writing-bug-issues/SKILL.md)   | Write and publish a GitHub bug issue that says what happened, how to reproduce it and what should happen, without guessing at the cause                                                      |
 | [writing-task-issues](.claude/skills/writing-task-issues/SKILL.md) | Write and publish a GitHub task issue (new or changed behavior, a spike, or tech debt) with examples and Given/When/Then acceptance criteria, as input to the Clarification and Design steps |
 
 ## How it was built

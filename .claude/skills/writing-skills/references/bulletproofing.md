@@ -16,21 +16,26 @@ Skills that enforce discipline (like TDD) need to resist rationalization. Agents
 Don't just state the rule - forbid specific workarounds:
 
 <Bad>
+
 ```markdown
 Write code before test? Delete it.
 ```
+
 </Bad>
 
 <Good>
+
 ```markdown
 Write code before test? Delete it. Start over.
 
 **No exceptions:**
+
 - Don't keep it as "reference"
 - Don't "adapt" it while writing tests
 - Don't look at it
 - Delete means delete
 ```
+
 </Good>
 
 ### Address "Spirit vs Letter" Arguments
@@ -48,10 +53,10 @@ This cuts off entire class of "I'm following the spirit" rationalizations.
 Capture rationalizations from baseline testing (see [testing-skills-with-subagents.md](testing-skills-with-subagents.md)). Every excuse agents make goes in the table:
 
 ```markdown
-| Excuse | Reality |
-|--------|---------|
-| "Too simple to test" | Simple code breaks. Test takes 30 seconds. |
-| "I'll test after" | Tests passing immediately prove nothing. |
+| Excuse                           | Reality                                                                 |
+| -------------------------------- | ----------------------------------------------------------------------- |
+| "Too simple to test"             | Simple code breaks. Test takes 30 seconds.                              |
+| "I'll test after"                | Tests passing immediately prove nothing.                                |
 | "Tests after achieve same goals" | Tests-after = "what does this do?" Tests-first = "what should this do?" |
 ```
 

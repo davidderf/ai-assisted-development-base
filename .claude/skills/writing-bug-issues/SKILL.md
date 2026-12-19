@@ -11,8 +11,9 @@ A bug issue is the input to the Bug Fixes workflow: `systematic-debugging`
 investigates from it. It records what was observed, how to see it again and
 what should happen instead. Finding the cause is the investigation's job.
 
-Every statement in the issue comes from your human partner or from the
-review that found the bug. Your own analysis stays out of it.
+Every statement in the issue comes from your human partner, from the review
+that found the bug, or from what you observed yourself: the command you ran,
+its output, where you saw it. Your own analysis stays out of it.
 
 A request for new behavior, or to change behavior that works as designed,
 isn't a bug, even when it's called one. Say so and use
@@ -21,21 +22,25 @@ isn't a bug, even when it's called one. Say so and use
 ## Process
 
 1. **Look before you ask.** Search open issues
-   (`gh issue list --search "<keywords>"`). If one already covers the bug,
-   give your human partner its URL, ask whether to add to it or file a new
-   one, and wait for the answer. Read `docs/references/` and
-   `docs/features/` only for what should happen, not for the cause.
+   (`gh issue list --search "<keywords>"`), with no patient details or
+   secrets in the keywords. If one already covers the bug, give your human
+   partner its URL, ask whether to add to it or file a new one, and wait for
+   the answer. To add to it, do step 4, then post a comment:
+   `gh issue comment <number> --body-file "<temp file>"`. Read
+   `docs/references/` and `docs/features/` only for what should happen, not
+   for the cause.
 2. **Interview.** You need three answers: what happens, the steps that
    make it happen, and what should happen instead. Ask for each one you
    don't have, one question per message, without suggesting a cause. If
    your human partner is short on time, ask for everything missing in one
    message.
 
-   Continue to step 3 only when your human partner has given all three or
-   said they don't know the steps.
+   Continue to step 3 only when you have all three, or your human partner
+   said they don't know the missing one.
 
 3. **Write** the issue in the format below.
-4. **Check for patient details and secrets** in the title and every
+4. **Check for patient details and secrets** before anything goes to
+   GitHub: a new issue, an edit or a comment. Check the title and every
    section, including quotes and pasted logs (see Data in issues). GitHub
    keeps the edit history, so a later edit doesn't remove them.
 5. **Publish** without asking for approval of the text:
@@ -54,9 +59,12 @@ isn't a bug, even when it's called one. Say so and use
    human partner and ask whether to publish without a type.
 
 6. **Review on GitHub.** Give your human partner the issue URL and ask for
-   feedback, in chat or as issue comments. Apply it with
-   `gh issue edit <number> --body-file "<temp file>"` and reply with the URL
-   and a short summary of what changed. Repeat until they approve.
+   feedback, in chat or as issue comments. To apply it, start from the
+   current text (`gh issue view <number> --json title,body`), because they
+   may have edited it on GitHub. Make the change, do step 4 again, then run
+   `gh issue edit <number> --body-file "<temp file>"` (and `--title` if the
+   title changes). Reply with the URL and a short summary of what changed.
+   Repeat until they approve.
 
 ## Issue format
 
@@ -65,12 +73,12 @@ cause: "Export button stays disabled after a page refresh".
 
 **Body**, these sections in this order:
 
-| Section                | Holds                                                                                                                                                                                                                                   |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Description            | What happens, as the user or caller sees it.                                                                                                                                                                                            |
-| Steps to Reproduce     | Numbered steps. If nobody has reproduced the bug with them, start with "Not yet reproduced" and say where the problem was seen or found.                                                                                                |
-| Desired Behavior       | What should happen instead.                                                                                                                                                                                                             |
-| Additional Information | Everything else your human partner gave, quoted: technical details, things already checked, suspected causes, suggested fixes. Include this section only when they gave some, or when the bug is a deferred review finding (see below). |
+| Section                | Holds                                                                                                                                                                                                                                                                                                                             |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Description            | What happens, as the user or caller sees it.                                                                                                                                                                                                                                                                                      |
+| Steps to Reproduce     | Numbered steps. If nobody has reproduced the bug with them, start with "Not yet reproduced" and say where the problem was seen or found.                                                                                                                                                                                          |
+| Desired Behavior       | What should happen instead. If your human partner doesn't know and the docs don't say, write "Not known".                                                                                                                                                                                                                         |
+| Additional Information | Everything else your human partner gave, quoted: technical details, things already checked, suspected causes, suggested fixes. Include this section only when they gave some, when the bug is a deferred review finding (see below), or when you found it yourself: then say so and name the branch or issue you were working on. |
 
 Example, for a developer who added what they had checked and suspected:
 
@@ -105,11 +113,16 @@ ask your human partner only for what it doesn't say.
 - **Additional Information:** the reviewer's explanation, quoted and
   credited: "From the review of PR #<number> (<PR link>): ..."
 
+Findings are usually filed before the PR exists. Then write "branch
+`<branch>` at commit <sha>" in place of "PR #<number>" in both sections, and
+link the commit.
+
 ## Data in issues
 
 Issues are visible to everyone with repo access and are never PHI-safe.
 Replace real or realistic patient details with synthetic values ("Pat
 Example", MRN `TEST-0001`) and remove secrets, also inside text you quote.
+Keep log timestamps: they help troubleshooting.
 Tell your human partner what kind of detail you replaced, without
 repeating the value.
 

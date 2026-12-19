@@ -47,7 +47,7 @@ The human partner approved approach 1. #14 has been updated to match.
 5. **Publish** with `gh issue create --type Bug`. Add a label only when the human partner asks for it.
 6. **Review on GitHub.** Give the URL, apply feedback with `gh issue edit`, and reply with the URL and a summary of the changes.
 
-**Deferred review findings** skip the interview, because the review already has the content. Ask only for what it doesn't say. Steps to Reproduce names the PR, file and line. Additional Information quotes the reviewer's explanation, credited to the review, with a link to the PR.
+**Deferred review findings** skip the interview, because the review already has the content. Ask only for what it doesn't say. Steps to Reproduce names the PR, file and line. Additional Information quotes the reviewer's explanation, credited to the review, with a link to the PR. Findings are usually filed before the PR exists; then the branch and the reviewed commit stand in for the PR.
 
 **A request for new or changed behavior** isn't a bug, so it goes to `writing-task-issues`.
 

@@ -266,6 +266,9 @@ order, and brainstorm them one at a time.
 Write a plain document a talented builder in the domain could plan
 from without going back to your human partner. Cover:
 
+- REQUIRED, near the top: `**PHI, PII or money:**` followed by "Yes" and
+  which data, or "No". Every design has this line, because CLAUDE.md's
+  Adversarial Review reads it
 - intent and the why
 - goals, non-goals, anti-goals
 - constraints

@@ -1,6 +1,7 @@
 # Moves an issue's built-in Status to In progress when a branch named for it is first
-# pushed. The issue number comes from the branch name. GitHub sets the pull request
-# statuses itself through the PR's `Closes #<issue>` (see CLAUDE.md Issue Status).
+# pushed, and assigns the issue to whoever pushed the branch if it has no assignee. The
+# issue number comes from the branch name. GitHub sets the pull request statuses itself
+# through the PR's `Closes #<issue>` (see CLAUDE.md Issue Status).
 name: issue-status
 
 on:
@@ -24,6 +25,7 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
           REF_TYPE: ${{ github.event.ref_type }}
           BRANCH: ${{ github.event.ref }}
+          ACTOR: ${{ github.actor }}
         run: |
           mapping=$(bash .github/scripts/status-for-event.sh)
           if [ -z "$mapping" ]; then
@@ -32,3 +34,4 @@ jobs:
           fi
           IFS=$'\t' read -r issue status <<<"$mapping"
           bash .github/scripts/set-issue-status.sh "$issue" "$status"
+          bash .github/scripts/assign-issue.sh "$issue" "$ACTOR"

@@ -38,21 +38,28 @@ If the work came from a plan, also build the review package:
 by its absolute path, from the working tree. Give the reviewer the path it
 prints so it reads one file instead of re-deriving the diff.
 
-**2. Dispatch code reviewer subagent:**
+**2. Dispatch the `code-reviewer` agent:**
 
-Dispatch a `general-purpose` subagent on the most capable available model
-(name the model explicitly; an omitted model inherits the session's),
-filling the template at [code-reviewer.md](code-reviewer.md). With a plan,
-also give it the design and plan paths, the plan's Review Focus section
-verbatim, and the ledger's `Ruling:` lines so it can weigh decisions
-already made. Do not replace the dispatch with your own read of the diff.
+Dispatch the `code-reviewer` agent without naming a model: the agent sets
+its own, and a model named in the dispatch overrides it. The agent already
+has its review instructions, so the prompt holds only this context:
 
-**Placeholders:**
+- Always:
+  - Description: a brief summary of what you built
+  - Plan or requirements: what it should do
+  - Base and head SHAs
+- With a plan, also:
+  - Review package path
+  - Design and plan paths
+  - The plan's Review Focus section, verbatim
+  - The ledger's `Ruling:` lines, so it can weigh decisions already made
 
-- `[DESCRIPTION]` - Brief summary of what you built
-- `[PLAN_OR_REQUIREMENTS]` - What it should do
-- `[BASE_SHA]` - Starting commit
-- `[HEAD_SHA]` - Ending commit
+If your harness can't load agents from `.claude/agents/`, dispatch a
+general-purpose subagent on the most capable available model instead, naming
+the model. Its prompt is the body of `.claude/agents/code-reviewer.md`
+followed by the context above.
+
+Do not replace the dispatch with your own read of the diff.
 
 **3. Re-grade, then present to your human partner:**
 
@@ -103,5 +110,3 @@ behavior, otherwise tech debt). They decide.
 - Push back with technical reasoning
 - Show code/tests that prove it works
 - Request clarification
-
-See template at: [code-reviewer.md](code-reviewer.md)

@@ -150,8 +150,8 @@ Use the least powerful model that can handle each role to conserve cost and incr
 **Integration and judgment tasks** (multi-file coordination, pattern matching, debugging): use a standard model.
 
 **Architecture and design tasks**: use the most capable available model.
-The final whole-branch review is one of these — dispatch it on the most
-capable available model, not the session default.
+The final whole-branch review is one of these — dispatch the `code-reviewer`
+agent, which sets its own model.
 
 **Review tasks**: choose the model with the same judgment, scaled to the
 diff's size, complexity, and risk. A small mechanical diff does not need the
@@ -161,7 +161,8 @@ small fix diffs take a cheap-to-mid tier.
 **Fix-loop escalation (rounds 4-5)**: use a model at least one tier above
 the implementer that got stuck.
 
-**Always specify the model explicitly when dispatching a subagent.** An
+**Always specify the model explicitly when dispatching a subagent, except
+`code-reviewer`.** Naming a model there overrides the agent's own. Elsewhere, an
 omitted model inherits your session's model — often the most capable and
 most expensive — which silently defeats this section.
 

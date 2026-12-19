@@ -151,7 +151,7 @@ Write E2E tests, but do not run them locally - they run in the post-deploy pipel
 5. Correctness Review: When all implementation steps are committed, review the whole branch using the `requesting-code-review` skill:
    1. Run the plan's closing checks and list every ruling recorded during implementation.
    2. Build the review package for the branch (`git merge-base main HEAD`..`HEAD`).
-   3. Dispatch a fresh reviewer sub-agent on the most capable model with the package, the design, the plan, and the rulings.
+   3. Dispatch the `code-reviewer` agent with the package, the design, the plan, and the rulings.
    4. Re-grade the findings by their effect on a person using the software and present them, most severe first, each with a recommendation: fix now or file an issue (a Bug or tech debt, see step 6).
    5. Your human partner decides which findings get fixed. Fix each with a failing test first, then stage the fixes for review before commit.
    6. File every deferred finding as an issue: unexpected behavior as a Bug with the `writing-bug-issues` skill, everything else (design or code quality, missing tests, refactoring) as a Task with the `tech debt` label with the `writing-task-issues` skill.

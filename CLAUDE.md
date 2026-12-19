@@ -140,7 +140,7 @@ Write E2E tests, but do not run them locally - they run in the post-deploy pipel
 - Designs, implementation plans, and code changes before commit are reviewed and gated by your human partner - human reviews and approves before moving to the next step.
 - Issues and PRs are reviewed on GitHub, not as local drafts: post it, give your human partner the URL, and apply their feedback to the posted issue or PR. Check for PHI and secrets before posting, because GitHub keeps the edit history.
 - Never commit on your own: stage changes by path, present them, and commit only after approval.
-- Work items, bugs, and tech debt are tracked as GitHub Issues (`gh issue create`). Write task issues (new or changed behavior, spikes, tech debt) with the `writing-task-issues` skill.
+- Work items, bugs, and tech debt are tracked as GitHub Issues (`gh issue create`). Write task issues (new or changed behavior, spikes, tech debt) with the `writing-task-issues` skill. Write bugs (unexpected behavior) with the `writing-bug-issues` skill.
 
 ### New Feature Or Project Workflow
 
@@ -152,11 +152,11 @@ Write E2E tests, but do not run them locally - they run in the post-deploy pipel
    1. Run the plan's closing checks and list every ruling recorded during implementation.
    2. Build the review package for the branch (`git merge-base main HEAD`..`HEAD`).
    3. Dispatch a fresh reviewer sub-agent on the most capable model with the package, the design, the plan, and the rulings.
-   4. Re-grade the findings by their effect on a person using the software and present them, most severe first, each with a recommendation: fix now or file a tech debt issue.
+   4. Re-grade the findings by their effect on a person using the software and present them, most severe first, each with a recommendation: fix now or file an issue (a Bug or tech debt, see step 6).
    5. Your human partner decides which findings get fixed. Fix each with a failing test first, then stage the fixes for review before commit.
-   6. File every deferred finding as a tech debt issue.
+   6. File every deferred finding as an issue: unexpected behavior as a Bug with the `writing-bug-issues` skill, everything else (design or code quality, missing tests, refactoring) as a Task with the `tech debt` label with the `writing-task-issues` skill.
 
-   **Proceed** when all findings are fixed and committed or have tech debt issues.
+   **Proceed** when all findings are fixed and committed or filed as issues.
 
 6. Adversarial Review: (TBD) - skip this step until defined.
 7. Merge Latest Changes: If working in a feature branch, pull latest changes into local `main` branch and merge into feature branch. Resolve any conflicts. Ask your human partner to review any changes before commit. **Proceed** if there are no conflicts or human has approved code changes for commit.
@@ -167,6 +167,6 @@ Write E2E tests, but do not run them locally - they run in the post-deploy pipel
 
 1. Investigation: Create a `bug/` branch, or a `hotfix/` branch when your human partner says it is an urgent production bug (see Branch Naming); hotfixes follow these same steps. Then investigate the bug using the `systematic-debugging` skill. Collaborate with your human partner during troubleshooting for information you do not have access to, i.e., production data, cloud log messages, etc. Remind your human partner that production data (files or pasted in chat) should be anonymized and no secrets should be shared (in files or in chat).
 2. Resolution: Resolve the bug using TDD and ask your human partner to review code changes before commit. **Proceed** when code changes are approved.
-3. Code Review: Same as the feature workflow's Correctness Review, without the plan-specific parts (closing checks, rulings, review package). **Proceed** when all findings are fixed and committed or have tech debt issues.
+3. Code Review: Same as the feature workflow's Correctness Review, without the plan-specific parts (closing checks, rulings, review package). **Proceed** when all findings are fixed and committed or filed as issues.
 4. Final Build and Test: Perform a "clean", "build", and "test" on the codebase. Verify the build is clean and no warnings (treat warnings as errors) and that all tests pass.
 5. Pull Request: Create a pull request with a `## Commits` section (see Commit Messages) and `Closes #<issue>` (see Issue Status), give your human partner the URL to review, and monitor it's build. Investigate build errors and fix, asking your human partner for review before a commit. Once the build is green, ask your human partner if you should monitor the pull request for comments to address. When addressing comments collaborate with your human partner when necessary and ask your human partner to review code changes before commit.

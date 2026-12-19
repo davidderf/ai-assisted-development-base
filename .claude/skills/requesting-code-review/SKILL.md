@@ -61,7 +61,8 @@ effect: what a reasonable person using this software gets if it ships,
 not whether the spec names the input that triggers it. Every item on the
 reviewer's "Declined to judge" list gets a grade too. Present the findings
 to your human partner, most severe first, each with your grade and a
-recommendation: fix now, or file a GitHub issue as tech debt. They decide.
+recommendation: fix now, or file an issue (a Bug if it shows unexpected
+behavior, otherwise tech debt). They decide.
 
 **4. Act on their decisions:**
 
@@ -69,8 +70,10 @@ recommendation: fix now, or file a GitHub issue as tech debt. They decide.
   finding, watch it fail, make it pass, then run the whole suite. A fix
   without a test that failed first is not verified.
 - Stage the fixes and stop for review before commit, like any change.
-- File the deferred findings as GitHub issues (`gh issue create`) and
-  list their links.
+- File every deferred finding as a GitHub issue and list the links:
+  unexpected behavior as a Bug with the `writing-bug-issues` skill,
+  everything else (design or code quality, missing tests, refactoring) as
+  a Task with the `tech debt` label with the `writing-task-issues` skill.
 - Push back if the reviewer is wrong (with reasoning).
 - No second review pass unless your human partner asks for one: the
   failing-then-passing tests answer "addressed", the green suite answers

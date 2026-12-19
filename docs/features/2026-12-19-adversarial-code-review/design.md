@@ -45,9 +45,9 @@ Issue #3 settled the structure: an agent for the reviewer, with the gate rules i
 
 - **Frontmatter:** `name`, a `description` of when to use it, `tools: Read, Grep, Glob, Bash` and `model: opus`, as in `code-reviewer`.
 - **Stance:** assume the change breaks and find out how. Read it as an attacker or a hostile environment would: malformed input, concurrent callers, crashes midway, retries and replays. Follow changed code into the unchanged code it calls.
-- **Checks:** order of operations, data contract validation, semantic uniqueness, concurrency and race conditions, partial failure and cleanup, and idempotency. Each has the question it asks and anti-pattern examples for ASP.NET Core with EF Core, and for React where the check applies.
+- **Checks:** order of operations, data contract validation, semantic uniqueness, concurrency and race conditions, partial failure and cleanup, and idempotency. Each has the question it asks and anti-pattern examples for ASP.NET Core with EF Core, and for React where the check applies. The six are the minimum: the reviewer also tries any other attack that fits the change, such as injection, cross-site scripting or PHI in logs, and reports it as "Other: <attack>".
 - **Findings:** `file:line`, check, severity, how it breaks (the trigger and the sequence of events) and the effect (what is lost, corrupted, exposed or moved wrongly). Severities are Critical, High, Medium and Low, as defined in #3. A finding with no concrete trigger is not reported.
-- **Report:** findings most severe first, then one line per check saying what was examined and why it held, so an empty report still shows its work.
+- **Report:** findings most severe first, then one line per check, and one for other attacks, saying what was examined and why it held, so an empty report still shows its work.
 - **Rules:** read-only on the checkout, no subagents, and no PHI, PII or secret values quoted in the report.
 
 ### The gate: CLAUDE.md New Feature step 6

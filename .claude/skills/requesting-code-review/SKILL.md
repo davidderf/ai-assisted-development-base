@@ -54,6 +54,11 @@ has its review instructions, so the prompt holds only this context:
   - The plan's Review Focus section, verbatim
   - The ledger's `Ruling:` lines, so it can weigh decisions already made
 
+If your harness can't load agents from `.claude/agents/`, dispatch a
+general-purpose subagent on the most capable available model instead, naming
+the model. Its prompt is the body of `.claude/agents/code-reviewer.md`
+followed by the context above.
+
 Do not replace the dispatch with your own read of the diff.
 
 **3. Re-grade, then present to your human partner:**

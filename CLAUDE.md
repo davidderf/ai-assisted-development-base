@@ -154,7 +154,7 @@ Write E2E tests, but do not run them locally - they run in the post-deploy pipel
    2. Build the review package for the branch (`git merge-base main HEAD`..`HEAD`).
    3. Dispatch the `code-reviewer` agent with the package, the design, the plan, and the rulings.
    4. Re-grade the findings by their effect on a person using the software and present them, most severe first, each with a recommendation: fix now or file an issue (a Bug or tech debt, see step 6).
-   5. Your human partner decides which findings get fixed. Fix each with a failing test first, then stage the fixes for review before commit.
+   5. Your human partner decides which findings get fixed. Work through them one at a time, each in its own commit: write a failing test, fix it, stage only that fix, and stop for review. Once approved, commit and push it, then start the next fix. The commit summary names what was fixed (e.g., `#12 bug: Fix export button disabled after refresh`, not `#12 bug: Address review findings`), so git history and the PR's `## Commits` section show each fix.
    6. File every deferred finding as an issue: unexpected behavior as a Bug with the `writing-bug-issues` skill, everything else (design or code quality, missing tests, refactoring) as a Task with the `tech debt` label with the `writing-task-issues` skill.
 
    **Proceed** when all findings are fixed and committed or filed as issues.

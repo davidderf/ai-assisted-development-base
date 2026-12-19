@@ -11,7 +11,7 @@ AI coding agents are fast, and their defaults lean toward autonomy: deciding amb
 1. **Design**: the agent asks questions, proposes approaches, and writes a design doc. The human approves it.
 2. **Plan**: the agent writes a step-by-step implementation plan. The human approves it.
 3. **Implement**: the agent builds one task at a time with test-driven development, stages the changes, and **stops**. The human reviews the staged diff, and the agent commits and pushes only after approval.
-4. **Review**: a fresh reviewer agent reviews the whole branch. The human decides which findings get fixed; the rest become GitHub issues.
+4. **Review**: a fresh reviewer agent reviews the whole branch. The human decides which findings get fixed, and each fix is reviewed and committed on its own; the rest become GitHub issues.
 5. **Integrate**: merge the latest `main`, run a clean build and the tests, then open a pull request.
 
 Bug fixes follow a shorter version of the same loop. The full workflow is in [CLAUDE.md](CLAUDE.md#project-workflow).

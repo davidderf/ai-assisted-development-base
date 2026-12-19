@@ -76,7 +76,15 @@ behavior, otherwise tech debt). They decide.
 - Each fix is verified by TDD: write the test that reproduces the
   finding, watch it fail, make it pass, then run the whole suite. A fix
   without a test that failed first is not verified.
-- Stage the fixes and stop for review before commit, like any change.
+- One fix, one commit. For each approved finding, in order of severity:
+  1. Fix it by TDD, as above.
+  2. Stage only that fix, present it, and stop for review.
+  3. Once approved, commit and push it. The summary names what was fixed:
+     `Fix export button disabled after refresh`, not
+     `Address review findings`.
+  4. Only then start the next fix.
+- Findings resolved by the very same change are one fix: say which findings
+  it covers when you present it.
 - File every deferred finding as a GitHub issue and list the links:
   unexpected behavior as a Bug with the `writing-bug-issues` skill,
   everything else (design or code quality, missing tests, refactoring) as
@@ -94,6 +102,7 @@ behavior, otherwise tech debt). They decide.
 | "The reviewer needs my whole session history to understand the change" | Hand it precisely crafted context, never your session's history. That keeps the reviewer on the work product, not your thought process.                                                                                               |
 | "The reviewer said Minor, so it's Minor"                               | The label graded the spec's silence. Grade what the person gets.                                                                                                                                                                      |
 | "The fix is obvious, no need for a failing test first"                 | The failing test is the only proof the finding was real and is now gone.                                                                                                                                                              |
+| "They approved all the fixes, so I'll stage them together"             | They approved what to fix, not the changes. Each fix gets its own review and commit, so git history and the PR show what was fixed.                                                                                                   |
 | "I'll fix the minors too while I'm in there"                           | Every fix is your human partner's call. Present it; they decide fix or issue.                                                                                                                                                         |
 
 ## Red Flags
